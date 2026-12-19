@@ -1238,6 +1238,19 @@ void OptionsDialog::loadBittorrentTabOptions()
         m_ui->spinMaxInactiveSeedingMinutes->setEnabled(true);
         m_ui->spinMaxInactiveSeedingMinutes->setValue(shareLimits.inactiveSeedingTimeLimit);
     }
+    if (shareLimits.minSeeds >= 0)
+    {
+        // Enable
+        m_ui->checkMinSeeds->setChecked(true);
+        m_ui->spinMinSeeds->setEnabled(true);
+        m_ui->spinMinSeeds->setValue(shareLimits.minSeeds);
+    }
+    else
+    {
+        // Disable
+        m_ui->checkMinSeeds->setChecked(false);
+        m_ui->spinMinSeeds->setEnabled(false);
+    }
     else
     {
         // Disable
@@ -1298,6 +1311,9 @@ void OptionsDialog::loadBittorrentTabOptions()
     connect(m_ui->checkMaxInactiveSeedingMinutes, &QAbstractButton::toggled, this, &ThisType::toggleComboRatioLimitAct);
     connect(m_ui->checkMaxInactiveSeedingMinutes, &QAbstractButton::toggled, this, &ThisType::enableApplyButton);
     connect(m_ui->spinMaxInactiveSeedingMinutes, qSpinBoxValueChanged, this, &ThisType::enableApplyButton);
+    connect(m_ui->checkMinSeeds, &QAbstractButton::toggled, m_ui->spinMinSeeds, &QWidget::setEnabled);
+    connect(m_ui->checkMinSeeds, &QAbstractButton::toggled, this, &ThisType::enableApplyButton);
+    connect(m_ui->spinMinSeeds, qSpinBoxValueChanged, this, &ThisType::enableApplyButton);
 
     connect(m_ui->checkEnableAddTrackers, &QGroupBox::toggled, this, &ThisType::enableApplyButton);
     connect(m_ui->textTrackers, &QPlainTextEdit::textChanged, this, &ThisType::enableApplyButton);
@@ -1338,6 +1354,7 @@ void OptionsDialog::saveBittorrentTabOptions() const
         .ratioLimit = getMaxRatio(),
         .seedingTimeLimit = getMaxSeedingMinutes(),
         .inactiveSeedingTimeLimit = getMaxInactiveSeedingMinutes(),
+        .minSeeds = getMinSeeds(),
         .mode = (m_ui->radioButtonShareLimitsModeAll->isChecked() ? BitTorrent::ShareLimitsMode::MatchAll : BitTorrent::ShareLimitsMode::MatchAny),
         .action = actIndex.value(m_ui->comboRatioLimitAct->currentIndex())
     });
@@ -1782,6 +1799,14 @@ int OptionsDialog::getMaxInactiveSeedingMinutes() const
 {
     return m_ui->checkMaxInactiveSeedingMinutes->isChecked()
         ? m_ui->spinMaxInactiveSeedingMinutes->value()
+        : -1;
+}
+
+// Return Minimum Seeds
+int OptionsDialog::getMinSeeds() const
+{
+    return m_ui->checkMinSeeds->isChecked()
+        ? m_ui->spinMinSeeds->value()
         : -1;
 }
 
