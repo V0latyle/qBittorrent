@@ -35,15 +35,20 @@
             const searchParams = new URLSearchParams(window.location.search);
             const origValues = searchParams.get("orig").split("|");
 
+            const atOrDefault = (arr, index, fallback) =>
+                ((index < arr.length) && (arr[index] !== "")) ? arr[index] : fallback;
+
             const values = {
                 ratioLimit: Number(origValues[0]),
                 seedingTimeLimit: Number(origValues[1]),
                 inactiveSeedingTimeLimit: Number(origValues[2]),
-                maxRatio: Number(origValues[3]),
-                maxSeedingTime: Number(origValues[4]),
-                maxInactiveSeedingTime: Number(origValues[5]),
-                shareLimitAction: String(origValues[6]),
-                shareLimitsMode: String(origValues[7])
+                minSeeds: Number(atOrDefault(origValues, 3, UseGlobalLimit)),
+                maxRatio: Number(atOrDefault(origValues, 4, origValues[3])),
+                maxSeedingTime: Number(atOrDefault(origValues, 5, origValues[4])),
+                maxInactiveSeedingTime: Number(atOrDefault(origValues, 6, origValues[5])),
+                maxMinSeeds: Number(atOrDefault(origValues, 7, NoLimit)),
+                shareLimitAction: String(atOrDefault(origValues, 8, origValues[6])),
+                shareLimitsMode: String(atOrDefault(origValues, 9, origValues[7]))
             };
 
             // select default when orig values not passed. using double equals to compare string and int
@@ -72,6 +77,10 @@
                     document.getElementById("setInactiveMinutes").checked = true;
                     document.getElementById("inactiveMinutes").value = values.inactiveSeedingTimeLimit;
                 }
+                if (values.minSeeds >= 0) {
+                    document.getElementById("setMinSeeds").checked = true;
+                    document.getElementById("minSeeds").value = values.minSeeds;
+                }
 
                 limitReachedActionsEl.value = values.shareLimitAction;
                 shareLimitsModeEl.value = values.shareLimitsMode;
@@ -91,6 +100,7 @@
                 let ratioLimitValue = 0; // eslint-disable-line no-useless-assignment -- ESLint trips over `else return;` case but we want to keep the variable initialized
                 let seedingTimeLimitValue = 0; // eslint-disable-line no-useless-assignment
                 let inactiveSeedingTimeLimitValue = 0; // eslint-disable-line no-useless-assignment
+                let minSeedsLimitValue = 0; // eslint-disable-line no-useless-assignment
                 let shareLimitActionValue = "Default";
                 let shareLimitsModeValue = "Default";
 
@@ -98,16 +108,19 @@
                     ratioLimitValue = UseGlobalLimit;
                     seedingTimeLimitValue = UseGlobalLimit;
                     inactiveSeedingTimeLimitValue = UseGlobalLimit;
+                    minSeedsLimitValue = UseGlobalLimit;
                 }
                 else if (shareLimit === "none") {
                     ratioLimitValue = NoLimit;
                     seedingTimeLimitValue = NoLimit;
                     inactiveSeedingTimeLimitValue = NoLimit;
+                    minSeedsLimitValue = NoLimit;
                 }
                 else if (shareLimit === "custom") {
                     ratioLimitValue = document.getElementById("setRatio").checked ? document.getElementById("ratio").value : -1;
                     seedingTimeLimitValue = document.getElementById("setTotalMinutes").checked ? document.getElementById("totalMinutes").value : -1;
                     inactiveSeedingTimeLimitValue = document.getElementById("setInactiveMinutes").checked ? document.getElementById("inactiveMinutes").value : -1;
+                    minSeedsLimitValue = document.getElementById("setMinSeeds").checked ? document.getElementById("minSeeds").value : -1;
                     shareLimitActionValue = limitReachedActionsEl.value;
                     shareLimitsModeValue = shareLimitsModeEl.value;
                 }
@@ -122,6 +135,7 @@
                             ratioLimit: ratioLimitValue,
                             seedingTimeLimit: seedingTimeLimitValue,
                             inactiveSeedingTimeLimit: inactiveSeedingTimeLimitValue,
+                            minSeeds: minSeedsLimitValue,
                             shareLimitAction: shareLimitActionValue,
                             shareLimitsMode: shareLimitsModeValue,
                         })
@@ -158,6 +172,7 @@
             document.getElementById("setRatio").disabled = !customShareLimit;
             document.getElementById("setTotalMinutes").disabled = !customShareLimit;
             document.getElementById("setInactiveMinutes").disabled = !customShareLimit;
+            document.getElementById("setMinSeeds").disabled = !customShareLimit;
             limitReachedActionsEl.disabled = !customShareLimit;
             shareLimitsModeEl.disabled = !customShareLimit;
 
@@ -170,6 +185,7 @@
             document.getElementById("ratio").disabled = document.getElementById("setRatio").disabled || !document.getElementById("setRatio").checked;
             document.getElementById("totalMinutes").disabled = document.getElementById("setTotalMinutes").disabled || !document.getElementById("setTotalMinutes").checked;
             document.getElementById("inactiveMinutes").disabled = document.getElementById("setInactiveMinutes").disabled || !document.getElementById("setInactiveMinutes").checked;
+            document.getElementById("minSeeds").disabled = document.getElementById("setMinSeeds").disabled || !document.getElementById("setMinSeeds").checked;
 
             document.getElementById("save").disabled = !isFormValid();
         };
@@ -201,6 +217,11 @@
             <input type="checkbox" id="setInactiveMinutes" class="shareLimitInput" onclick="enableInputBoxes()">
             <label id="inactiveMinutesLabel" for="setInactiveMinutes">QBT_TR_HTML(inactive minutes)QBT_TR[CONTEXT=UpDownRatioDialog]</label>
             <input type="number" id="inactiveMinutes" value="0" step="1" min="0" class="shareLimitInput" aria-labelledby="inactiveMinutesLabel">
+        </div>
+        <div style="margin-left: 40px; margin-bottom: 5px;">
+            <input type="checkbox" id="setMinSeeds" class="shareLimitInput" onclick="enableInputBoxes()">
+            <label id="minSeedsLabel" for="setMinSeeds">QBT_TR_HTML(minimum seeds)QBT_TR[CONTEXT=UpDownRatioDialog]</label>
+            <input type="number" id="minSeeds" value="0" step="1" min="0" class="shareLimitInput" aria-labelledby="minSeedsLabel">
         </div>
         <div style="margin-left: 40px; margin-bottom: 5px;">
             <label id="shareLimitsModeLabel" for="shareLimitsModeActions">QBT_TR_HTML(Mode)QBT_TR[CONTEXT=UpDownRatioDialog]</label>
