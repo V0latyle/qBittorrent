@@ -567,6 +567,8 @@ SessionImpl::SessionImpl(QObject *parent)
         , NO_SEEDING_TIME_LIMIT, lowerLimited(NO_SEEDING_TIME_LIMIT))
     , m_globalMaxInactiveSeedingMinutes(BITTORRENT_SESSION_KEY(u"GlobalMaxInactiveSeedingMinutes"_s)
         , NO_SEEDING_TIME_LIMIT, lowerLimited(NO_SEEDING_TIME_LIMIT))
+    , m_globalMinSeeds(BITTORRENT_SESSION_KEY(u"GlobalMinSeeds"_s)
+        , NO_MIN_SEEDS, lowerLimited(NO_MIN_SEEDS))
     , m_isAddTorrentToQueueTop(BITTORRENT_SESSION_KEY(u"AddTorrentToTopOfQueue"_s), false)
     , m_isAddTorrentStopped(BITTORRENT_SESSION_KEY(u"AddTorrentStopped"_s), false)
     , m_torrentStopCondition(BITTORRENT_SESSION_KEY(u"TorrentStopCondition"_s), Torrent::StopCondition::None)
@@ -658,6 +660,7 @@ SessionImpl::SessionImpl(QObject *parent)
         .ratioLimit = m_globalMaxRatio,
         .seedingTimeLimit = m_globalMaxSeedingMinutes,
         .inactiveSeedingTimeLimit = m_globalMaxInactiveSeedingMinutes,
+        .minSeeds = m_globalMinSeeds,
         .mode = m_shareLimitsMode,
         .action = m_shareLimitAction
     };
