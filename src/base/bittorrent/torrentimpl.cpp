@@ -1067,6 +1067,10 @@ void TorrentImpl::setShareLimits(ShareLimits shareLimits)
         shareLimits.seedingTimeLimit = NO_SEEDING_TIME_LIMIT;
     if (shareLimits.inactiveSeedingTimeLimit < DEFAULT_SEEDING_TIME_LIMIT)
         shareLimits.inactiveSeedingTimeLimit = NO_SEEDING_TIME_LIMIT;
+    if (shareLimits.inactiveSeedingTimeLimit < DEFAULT_SEEDING_TIME_LIMIT)
+        shareLimits.inactiveSeedingTimeLimit = NO_SEEDING_TIME_LIMIT;
+    if (shareLimits.minSeeds < DEFAULT_MIN_SEEDS)
+        shareLimits.minSeeds = NO_MIN_SEEDS;
 
     if (m_shareLimits != shareLimits)
     {
@@ -1086,6 +1090,8 @@ ShareLimits TorrentImpl::effectiveShareLimits() const
             ? categoryShareLimits.seedingTimeLimit : m_shareLimits.seedingTimeLimit,
         .inactiveSeedingTimeLimit = (m_shareLimits.inactiveSeedingTimeLimit == DEFAULT_SEEDING_TIME_LIMIT)
             ? categoryShareLimits.inactiveSeedingTimeLimit : m_shareLimits.inactiveSeedingTimeLimit,
+        .minSeeds = (m_shareLimits.minSeeds == DEFAULT_MIN_SEEDS)
+            ? categoryShareLimits.minSeeds : m_shareLimits.minSeeds,
         .mode = (m_shareLimits.mode == ShareLimitsMode::Default)
             ? categoryShareLimits.mode : m_shareLimits.mode,
         .action = (m_shareLimits.action == ShareLimitAction::Default)
