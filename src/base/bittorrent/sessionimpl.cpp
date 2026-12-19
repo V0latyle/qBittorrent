@@ -1121,6 +1121,7 @@ ShareLimits SessionImpl::categoryShareLimits(const QString &categoryName) const
     const bool hasDefaults = (categoryShareLimits.ratioLimit == DEFAULT_RATIO_LIMIT)
             || (categoryShareLimits.seedingTimeLimit == DEFAULT_SEEDING_TIME_LIMIT)
             || (categoryShareLimits.inactiveSeedingTimeLimit == DEFAULT_SEEDING_TIME_LIMIT)
+            || (categoryShareLimits.minSeeds == DEFAULT_MIN_SEEDS)
             || (categoryShareLimits.mode == ShareLimitsMode::Default)
             || (categoryShareLimits.action == ShareLimitAction::Default);
     if (!hasDefaults)
@@ -1134,6 +1135,8 @@ ShareLimits SessionImpl::categoryShareLimits(const QString &categoryName) const
             ? categoryShareLimits.seedingTimeLimit : parentCategoryShareLimits.seedingTimeLimit,
         .inactiveSeedingTimeLimit = (categoryShareLimits.inactiveSeedingTimeLimit != DEFAULT_SEEDING_TIME_LIMIT)
             ? categoryShareLimits.inactiveSeedingTimeLimit : parentCategoryShareLimits.inactiveSeedingTimeLimit,
+        .minSeeds = (categoryShareLimits.minSeeds != DEFAULT_MIN_SEEDS)
+            ? categoryShareLimits.minSeeds : parentCategoryShareLimits.minSeeds,
         .mode = (categoryShareLimits.mode != ShareLimitsMode::Default)
             ? categoryShareLimits.mode : parentCategoryShareLimits.mode,
         .action = (categoryShareLimits.action != ShareLimitAction::Default)
@@ -1363,6 +1366,7 @@ void SessionImpl::setShareLimits(ShareLimits shareLimits)
         shareLimits.ratioLimit = NO_RATIO_LIMIT;
     shareLimits.seedingTimeLimit = std::max(shareLimits.seedingTimeLimit, NO_SEEDING_TIME_LIMIT);
     shareLimits.inactiveSeedingTimeLimit = std::max(shareLimits.inactiveSeedingTimeLimit, NO_SEEDING_TIME_LIMIT);
+    shareLimits.minSeeds = std::max(shareLimits.minSeeds, NO_MIN_SEEDS);
 
     Q_ASSERT(shareLimits.action != ShareLimitAction::Default);
     if (shareLimits.action == ShareLimitAction::Default) [[unlikely]]
@@ -1379,7 +1383,7 @@ void SessionImpl::setShareLimits(ShareLimits shareLimits)
         m_globalMaxRatio = shareLimits.ratioLimit;
         m_globalMaxSeedingMinutes = shareLimits.seedingTimeLimit;
         m_globalMaxInactiveSeedingMinutes = shareLimits.inactiveSeedingTimeLimit;
-        m_shareLimitAction = shareLimits.action;
+        m_globalMinSeeds = shareLimits.minSeeds;
         m_shareLimitsMode = shareLimits.mode;
 
         updateShareLimitsTimer();
