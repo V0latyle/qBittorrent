@@ -81,6 +81,7 @@ TorrentOptionsDialog::TorrentOptionsDialog(QWidget *parent, const QList<BitTorre
     bool allSameRatio = true;
     bool allSameSeedingTime = true;
     bool allSameInactiveSeedingTime = true;
+    bool allSameMinSeeds = true;
     bool allSameShareLimitsMode = true;
     bool allSameShareLimitAction = true;
     bool allTorrentsArePrivate = true;
@@ -160,6 +161,11 @@ TorrentOptionsDialog::TorrentOptionsDialog(QWidget *parent, const QList<BitTorre
         {
             if (shareLimits.inactiveSeedingTimeLimit != firstTorrentShareLimits.inactiveSeedingTimeLimit)
                 allSameInactiveSeedingTime = false;
+        }
+        if (allSameMinSeeds)
+        {
+            if (shareLimits.minSeeds != firstTorrentShareLimits.minSeeds)
+                allSameMinSeeds = false;
         }
         if (allSameShareLimitsMode)
         {
@@ -302,6 +308,8 @@ TorrentOptionsDialog::TorrentOptionsDialog(QWidget *parent, const QList<BitTorre
         m_ui->torrentShareLimitsWidget->setSeedingTimeLimit(firstTorrentShareLimits.seedingTimeLimit);
     if (allSameInactiveSeedingTime)
         m_ui->torrentShareLimitsWidget->setInactiveSeedingTimeLimit(firstTorrentShareLimits.inactiveSeedingTimeLimit);
+    if (allSameMinSeeds)
+        m_ui->torrentShareLimitsWidget->setMinSeeds(firstTorrentShareLimits.minSeeds);
     if (allSameShareLimitsMode)
         m_ui->torrentShareLimitsWidget->setShareLimitsMode(firstTorrentShareLimits.mode);
     if (allSameShareLimitAction)
@@ -357,6 +365,7 @@ TorrentOptionsDialog::TorrentOptionsDialog(QWidget *parent, const QList<BitTorre
         .ratio = m_ui->torrentShareLimitsWidget->ratioLimit(),
         .seedingTime = m_ui->torrentShareLimitsWidget->seedingTimeLimit(),
         .inactiveSeedingTime = m_ui->torrentShareLimitsWidget->inactiveSeedingTimeLimit(),
+        .minSeeds = m_ui->torrentShareLimitsWidget->minSeeds(),
         .shareLimitsMode = m_ui->torrentShareLimitsWidget->shareLimitsMode(),
         .shareLimitAction = m_ui->torrentShareLimitsWidget->shareLimitAction(),
         .upSpeedLimit = m_ui->spinUploadLimit->value(),
@@ -472,6 +481,12 @@ void TorrentOptionsDialog::accept()
         {
             shareLimits.inactiveSeedingTimeLimit = inactiveSeedingTimeLimit.value();
         }
+        
+        if (const std::optional<int> minSeeds = m_ui->torrentShareLimitsWidget->minSeeds();
+                m_initialValues.minSeeds != minSeeds)
+        {
+            shareLimits.minSeeds = minSeeds.value();
+        }
 
         if (const std::optional<BitTorrent::ShareLimitsMode> shareLimitsMode = m_ui->torrentShareLimitsWidget->shareLimitsMode();
             m_initialValues.shareLimitsMode != shareLimitsMode)
@@ -522,6 +537,7 @@ void TorrentOptionsDialog::handleCategoryChanged([[maybe_unused]] const int inde
             .ratioLimit = BitTorrent::DEFAULT_RATIO_LIMIT,
             .seedingTimeLimit = BitTorrent::DEFAULT_SEEDING_TIME_LIMIT,
             .inactiveSeedingTimeLimit = BitTorrent::DEFAULT_SEEDING_TIME_LIMIT,
+            .minSeeds = BitTorrent::DEFAULT_MIN_SEEDS,
             .action = BitTorrent::ShareLimitAction::Default
         };
         m_ui->torrentShareLimitsWidget->setDefaults(TorrentShareLimitsWidget::UsedDefaults::Global, defaultShareLimits);
