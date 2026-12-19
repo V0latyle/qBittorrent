@@ -1384,6 +1384,7 @@ void SessionImpl::setShareLimits(ShareLimits shareLimits)
         m_globalMaxSeedingMinutes = shareLimits.seedingTimeLimit;
         m_globalMaxInactiveSeedingMinutes = shareLimits.inactiveSeedingTimeLimit;
         m_globalMinSeeds = shareLimits.minSeeds;
+        m_shareLimitAction = shareLimits.action;
         m_shareLimitsMode = shareLimits.mode;
 
         updateShareLimitsTimer();
