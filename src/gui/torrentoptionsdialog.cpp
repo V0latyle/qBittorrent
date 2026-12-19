@@ -481,7 +481,7 @@ void TorrentOptionsDialog::accept()
         {
             shareLimits.inactiveSeedingTimeLimit = inactiveSeedingTimeLimit.value();
         }
-        
+
         if (const std::optional<int> minSeeds = m_ui->torrentShareLimitsWidget->minSeeds();
                 m_initialValues.minSeeds != minSeeds)
         {
