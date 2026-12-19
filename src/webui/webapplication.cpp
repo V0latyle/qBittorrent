@@ -39,6 +39,7 @@
 #include <QMimeType>
 #include <QNetworkCookie>
 #include <QRegularExpression>
+#include <QScopeGuard>
 #include <QThread>
 #include <QUrl>
 
@@ -184,7 +185,7 @@ namespace
 WebApplication::WebApplication(IApplication *app, QObject *parent)
     : ApplicationComponent(app, parent)
     , m_cacheID {QString::number(Utils::Random::rand(), 36)}
-    , m_trRegex {u"QBT_TR(?:_(HTML|JS))?\\((([^\\)]|\\)(?!QBT_TR))+)\\)QBT_TR\\[CONTEXT=([a-zA-Z_][a-zA-Z0-9_]*)\\]"_s}
+    , m_trRegex {u"QBT_TR_(HTML|JS)\\((([^\\)]|\\)(?!QBT_TR))+)\\)QBT_TR\\[CONTEXT=([a-zA-Z_][a-zA-Z0-9_]*)\\]"_s}
     , m_authController {new AuthController(this, app, this)}
     , m_torrentCreationManager {new BitTorrent::TorrentCreationManager(app, this)}
     , m_searchJobManager {new SearchJobManager(this)}
@@ -290,22 +291,9 @@ void WebApplication::translateDocument(QString &data) const
             // it should fallback to `sourceText`
             QString translation = loadedText.isEmpty() ? sourceText.toString() : loadedText;
 
-            if (mode == u"HTML")
-            {
-                translation = TranslationUtils::escapeHTML(translation);
-            }
-            else if (mode == u"JS")
-            {
-                translation = TranslationUtils::escapeJSString(translation);
-            }
-            else
-            {
-                // Escape quotes to workaround issues with HTML attributes
-                // FIXME: this is a dirty workaround to deal with broken translation strings:
-                // 1. Translation strings is the culprit of the issue, they should be fixed instead
-                // 2. The escaped quote/string is wrong for JS. JS use backslash to escape the quote: "\""
-                translation.replace(u'"', u"&#34;"_s);
-            }
+            translation = (mode == u"HTML")
+                ? TranslationUtils::escapeHTML(translation)
+                : TranslationUtils::escapeJSString(translation);
 
             data.replace(i, regexMatch.capturedLength(), translation);
             i += translation.length();
@@ -339,7 +327,22 @@ void WebApplication::setUsername(const QString &username)
 
 void WebApplication::setPasswordHash(const QByteArray &passwordHash)
 {
+    if (passwordHash == m_passwordHash)
+        return;
+
     m_passwordHash = passwordHash;
+
+    // terminate all other sessions
+    Algorithm::removeIf(m_sessions, [this](const QString &, const WebSession *session)
+    {
+        if ((session != m_currentSession) && (session->type() == WebSessionType::CookieBased))
+        {
+            delete session;
+            return true;
+        }
+
+        return false;
+    });
 }
 
 void WebApplication::processAPIRequest(const QString &endpoint, const Http::HeaderMap &commonHeaders, Http::ResponseWriter &responseWriter)
@@ -708,7 +711,10 @@ void WebApplication::sendFile(const Path &path, const Http::HeaderMap &commonHea
 
 void WebApplication::processRequest(const Http::Request &request, const Http::Environment &env, Http::ResponseWriter &responseWriter)
 {
-    m_currentSession = nullptr;
+    Q_ASSERT(!m_currentSession);
+    // clear the 'current session' pointer when the request is processed
+    [[maybe_unused]] const auto currentSessionGuard = qScopeGuard([this] { m_currentSession = nullptr; });
+
     m_request = request;
     m_env = env;
     m_cookieBasedSessionStateChange = SessionStateChange::None;
