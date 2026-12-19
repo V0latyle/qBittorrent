@@ -41,6 +41,8 @@ const QString OPTION_DOWNLOADPATH = u"download_path"_s;
 const QString OPTION_RATIOLIMIT = u"ratio_limit"_s;
 const QString OPTION_SEEDINGTIMELIMIT = u"seeding_time_limit"_s;
 const QString OPTION_INACTIVESEEDINGTIMELIMIT = u"inactive_seeding_time_limit"_s;
+const QString OPTION_INACTIVESEEDINGTIMELIMIT = u"inactive_seeding_time_limit"_s;
+const QString OPTION_MINSEEDS = u"min_seeds"_s;
 const QString OPTION_SHARELIMITACTION = u"share_limit_action"_s;
 const QString OPTION_SHARELIMITSMODE = u"share_limits_mode"_s;
 
@@ -58,6 +60,8 @@ BitTorrent::CategoryOptions BitTorrent::CategoryOptions::fromJSON(const QJsonObj
     options.shareLimits.ratioLimit = jsonObj.value(OPTION_RATIOLIMIT).toDouble(DEFAULT_RATIO_LIMIT);
     options.shareLimits.seedingTimeLimit = jsonObj.value(OPTION_SEEDINGTIMELIMIT).toInt(DEFAULT_SEEDING_TIME_LIMIT);
     options.shareLimits.inactiveSeedingTimeLimit = jsonObj.value(OPTION_INACTIVESEEDINGTIMELIMIT).toInt(DEFAULT_SEEDING_TIME_LIMIT);
+    options.shareLimits.inactiveSeedingTimeLimit = jsonObj.value(OPTION_INACTIVESEEDINGTIMELIMIT).toInt(DEFAULT_SEEDING_TIME_LIMIT);
+    options.shareLimits.minSeeds = jsonObj.value(OPTION_MINSEEDS).toInt(DEFAULT_MIN_SEEDS);
     options.shareLimits.action = Utils::String::toEnum<ShareLimitAction>(jsonObj.value(OPTION_SHARELIMITACTION).toString(), ShareLimitAction::Default);
     options.shareLimits.mode = Utils::String::toEnum<ShareLimitsMode>(jsonObj.value(OPTION_SHARELIMITSMODE).toString(), ShareLimitsMode::Default);
 
@@ -81,6 +85,8 @@ QJsonObject BitTorrent::CategoryOptions::toJSON() const
         {OPTION_RATIOLIMIT, shareLimits.ratioLimit},
         {OPTION_SEEDINGTIMELIMIT, shareLimits.seedingTimeLimit},
         {OPTION_INACTIVESEEDINGTIMELIMIT, shareLimits.inactiveSeedingTimeLimit},
+        {OPTION_INACTIVESEEDINGTIMELIMIT, shareLimits.inactiveSeedingTimeLimit},
+        {OPTION_MINSEEDS, shareLimits.minSeeds},
         {OPTION_SHARELIMITACTION, Utils::String::fromEnum(shareLimits.action)},
         {OPTION_SHARELIMITSMODE, Utils::String::fromEnum(shareLimits.mode)}
     };
