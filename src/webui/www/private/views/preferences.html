@@ -939,6 +939,15 @@ QBT_TR_HTML((best choice if supported))QBT_TR[CONTEXT=OptionsDialog] QBT_TR_HTML
                     </td>
                 </tr>
                 <tr>
+                    <td>
+                        <input type="checkbox" id="minSeedsCheckbox" onclick="qBittorrent.Preferences.updateMaxRatioTimeEnabled();">
+                        <label id="minSeedsLabel" for="minSeedsCheckbox">QBT_TR_HTML(And minimum seeds reaches)QBT_TR[CONTEXT=OptionsDialog]</label>
+                    </td>
+                    <td>
+                        <input type="text" id="minSeedsValue" style="width: 6em;" aria-labelledby="minSeedsLabel">
+                    </td>
+                </tr>
+                <tr>
                     <td style="text-align: right;"><label for="maxRatioSelect">QBT_TR_HTML(then)QBT_TR[CONTEXT=OptionsDialog]</label></td>
                     <td>
                         <select id="maxRatioSelect">
@@ -2374,6 +2383,9 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
             const isMaxInactiveSeedingTimeEnabled = document.getElementById("maxInactiveSeedingTimeCheckbox").checked;
             document.getElementById("maxInactiveSeedingTimeValue").disabled = !isMaxInactiveSeedingTimeEnabled;
 
+            const isMinSeedsEnabled = document.getElementById("minSeedsCheckbox").checked;
+            document.getElementById("minSeedsValue").disabled = !isMinSeedsEnabled;
+
             document.getElementById("maxRatioSelect").disabled = !(isMaxRatioEnabled || isMaxSeedingTimeEnabled || isMaxInactiveSeedingTimeEnabled);
 
             const shareLimitModeGroup = document.getElementsByName("shareLimitMode");
@@ -2818,6 +2830,8 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                     document.getElementById("maxSeedingTimeValue").value = (pref.max_seeding_time_enabled ? Number(pref.max_seeding_time) : 1440);
                     document.getElementById("maxInactiveSeedingTimeCheckbox").checked = pref.max_inactive_seeding_time_enabled;
                     document.getElementById("maxInactiveSeedingTimeValue").value = (pref.max_inactive_seeding_time_enabled ? Number(pref.max_inactive_seeding_time) : 1440);
+                    document.getElementById("minSeedsCheckbox").checked = pref.min_seeds_enabled;
+                    document.getElementById("minSeedsValue").value = (pref.min_seeds_enabled ? Number(pref.min_seeds) : 1);
                     let maxRatioAct = 0;
                     switch (Number(pref.max_ratio_act)) {
                         case 0: // Stop
@@ -3294,7 +3308,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                 settings["slow_torrent_inactive_timer"] = torrentInactiveTimer;
             }
 
-            // Share Ratio Limiting
+           // Share Ratio Limiting
             let maxRatio = -1;
             if (document.getElementById("maxRatioCheckbox").checked) {
                 maxRatio = Number(document.getElementById("maxRatioValue").value);
@@ -3327,6 +3341,18 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
             }
             settings["max_inactive_seeding_time_enabled"] = document.getElementById("maxInactiveSeedingTimeCheckbox").checked;
             settings["max_inactive_seeding_time"] = maxInactiveSeedingTime;
+
+            let minSeeds = -1;
+            if (document.getElementById("minSeedsCheckbox").checked) {
+                minSeeds = Number(document.getElementById("minSeedsValue").value);
+                if (Number.isNaN(minSeeds) || (minSeeds < 0)) {
+                    alert("QBT_TR_JS(Minimum seeds limit must not have a negative value.)QBT_TR[CONTEXT=HttpServer]");
+                    return;
+                }
+            }
+            settings["min_seeds_enabled"] = document.getElementById("minSeedsCheckbox").checked;
+            settings["min_seeds"] = minSeeds;
+
             settings["share_limits_mode"] = document.querySelector('input[name="shareLimitMode"]:checked').value;
             settings["max_ratio_act"] = Number(document.getElementById("maxRatioSelect").value);
 
