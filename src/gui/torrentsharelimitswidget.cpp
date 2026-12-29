@@ -112,22 +112,22 @@ TorrentShareLimitsWidget::TorrentShareLimitsWidget(QWidget *parent)
     m_ui->setupUi(this);
 
     m_ui->comboBoxRatioMode->addItem({});
-    m_ui->comboBoxRatioMode->addItem(tr("No limit"));
+    m_ui->comboBoxRatioMode->addItem(tr("Unlimited"));
     m_ui->comboBoxRatioMode->addItem(tr("Set to"));
     m_ui->comboBoxRatioMode->setCurrentIndex(UninitializedComboModeIndex);
 
     m_ui->comboBoxSeedingTimeMode->addItem({});
-    m_ui->comboBoxSeedingTimeMode->addItem(tr("No limit"));
+    m_ui->comboBoxSeedingTimeMode->addItem(tr("Unlimited"));
     m_ui->comboBoxSeedingTimeMode->addItem(tr("Set to"));
     m_ui->comboBoxSeedingTimeMode->setCurrentIndex(UninitializedComboModeIndex);
 
     m_ui->comboBoxInactiveSeedingTimeMode->addItem({});
-    m_ui->comboBoxInactiveSeedingTimeMode->addItem(tr("No limit"));
+    m_ui->comboBoxInactiveSeedingTimeMode->addItem(tr("Unlimited"));
     m_ui->comboBoxInactiveSeedingTimeMode->addItem(tr("Set to"));
     m_ui->comboBoxInactiveSeedingTimeMode->setCurrentIndex(UninitializedComboModeIndex);
 
     m_ui->comboBoxMinSeedsMode->addItem({});
-    m_ui->comboBoxMinSeedsMode->addItem(tr("No limit"));
+    m_ui->comboBoxMinSeedsMode->addItem(tr("Unlimited"));
     m_ui->comboBoxMinSeedsMode->addItem(tr("Set to"));
     m_ui->comboBoxMinSeedsMode->setCurrentIndex(UninitializedComboModeIndex);
 
