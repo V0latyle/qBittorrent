@@ -1067,6 +1067,10 @@ void TorrentImpl::setShareLimits(ShareLimits shareLimits)
         shareLimits.seedingTimeLimit = NO_SEEDING_TIME_LIMIT;
     if (shareLimits.inactiveSeedingTimeLimit < DEFAULT_SEEDING_TIME_LIMIT)
         shareLimits.inactiveSeedingTimeLimit = NO_SEEDING_TIME_LIMIT;
+    if (shareLimits.inactiveSeedingTimeLimit < DEFAULT_SEEDING_TIME_LIMIT)
+        shareLimits.inactiveSeedingTimeLimit = NO_SEEDING_TIME_LIMIT;
+    if (shareLimits.minSeeds < DEFAULT_MIN_SEEDS)
+        shareLimits.minSeeds = NO_MIN_SEEDS;
 
     if (m_shareLimits != shareLimits)
     {
@@ -1086,6 +1090,8 @@ ShareLimits TorrentImpl::effectiveShareLimits() const
             ? categoryShareLimits.seedingTimeLimit : m_shareLimits.seedingTimeLimit,
         .inactiveSeedingTimeLimit = (m_shareLimits.inactiveSeedingTimeLimit == DEFAULT_SEEDING_TIME_LIMIT)
             ? categoryShareLimits.inactiveSeedingTimeLimit : m_shareLimits.inactiveSeedingTimeLimit,
+        .minSeeds = (m_shareLimits.minSeeds == DEFAULT_MIN_SEEDS)
+            ? categoryShareLimits.minSeeds : m_shareLimits.minSeeds,
         .mode = (m_shareLimits.mode == ShareLimitsMode::Default)
             ? categoryShareLimits.mode : m_shareLimits.mode,
         .action = (m_shareLimits.action == ShareLimitAction::Default)
@@ -1409,13 +1415,22 @@ qlonglong TorrentImpl::eta() const
         const qint64 ZERO_ETA = 0;
 
         const ShareLimits shareLimits = effectiveShareLimits();
+        const int knownSeedsCount = std::max(totalSeedsCount(), seedsCount());
+        const bool minSeedsReached = (shareLimits.minSeeds < 0) || (shareLimits.minSeeds == 0)
+            || (knownSeedsCount >= shareLimits.minSeeds);
+        const bool hasAnyShareLimit = (shareLimits.ratioLimit >= 0) || (shareLimits.seedingTimeLimit >= 0)
+            || (shareLimits.inactiveSeedingTimeLimit >= 0) || (shareLimits.minSeeds >= 0);
+        if (!hasAnyShareLimit)
+            return MAX_ETA;
+
         QList<qint64> etaList;
 
         if (shareLimits.mode == ShareLimitsMode::Layered)
         {
+            const bool hasPrimaryLimit = (shareLimits.ratioLimit >= 0) || (shareLimits.seedingTimeLimit >= 0);
             const bool ratioReached = (shareLimits.ratioLimit >= 0) && (realRatio() >= shareLimits.ratioLimit);
             const bool seedingTimeReached = (shareLimits.seedingTimeLimit >= 0) && ((finishedTime() / 60) >= shareLimits.seedingTimeLimit);
-            const bool primaryReached = ratioReached || seedingTimeReached;
+            const bool primaryReached = !hasPrimaryLimit || ratioReached || seedingTimeReached;
 
             // Phase 1: Primary stage (Ratio OR Seeding Time) not yet met
             if (!primaryReached)
@@ -1453,6 +1468,9 @@ qlonglong TorrentImpl::eta() const
             }
 
             // Phase 2: Primary stage met, return remaining inactive seeding time countdown
+            if (!minSeedsReached)
+                return MAX_ETA;
+
             if (shareLimits.inactiveSeedingTimeLimit >= 0)
             {
                 return std::max(
@@ -1493,6 +1511,14 @@ qlonglong TorrentImpl::eta() const
             const qint64 inactiveSeedingTimeEta = std::max(
                     ((shareLimits.inactiveSeedingTimeLimit * 60) - timeSinceActivity()), ZERO_ETA);
             etaList.append(inactiveSeedingTimeEta);
+        }
+
+        if (shareLimits.minSeeds >= 0)
+        {
+            if (minSeedsReached)
+                etaList.append(ZERO_ETA);
+            else if (shareLimits.mode != ShareLimitsMode::MatchAny)
+                etaList.append(MAX_ETA);
         }
 
         if (etaList.isEmpty())

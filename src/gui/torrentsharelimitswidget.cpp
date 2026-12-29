@@ -95,7 +95,7 @@ namespace
             return TorrentShareLimitsWidget::tr("Match all the limits");
 
         case BitTorrent::ShareLimitsMode::Layered:
-            return TorrentShareLimitsWidget::tr("Two-stage (Primary then Inactive)");
+            return TorrentShareLimitsWidget::tr("Two-stage (Primary, then inactive time and minimum seeds)");
 
         case BitTorrent::ShareLimitsMode::Default:
             return TorrentShareLimitsWidget::tr("Default");
@@ -126,6 +126,11 @@ TorrentShareLimitsWidget::TorrentShareLimitsWidget(QWidget *parent)
     m_ui->comboBoxInactiveSeedingTimeMode->addItem(tr("Set to"));
     m_ui->comboBoxInactiveSeedingTimeMode->setCurrentIndex(UninitializedComboModeIndex);
 
+    m_ui->comboBoxMinSeedsMode->addItem({});
+    m_ui->comboBoxMinSeedsMode->addItem(tr("Unlimited"));
+    m_ui->comboBoxMinSeedsMode->addItem(tr("Set to"));
+    m_ui->comboBoxMinSeedsMode->setCurrentIndex(UninitializedComboModeIndex);
+
     m_ui->comboBoxAction->addItem({});
     m_ui->comboBoxAction->addItem(shareLimitActionName(BitTorrent::ShareLimitAction::Stop));
     m_ui->comboBoxAction->addItem(shareLimitActionName(BitTorrent::ShareLimitAction::Remove));
@@ -151,6 +156,8 @@ TorrentShareLimitsWidget::TorrentShareLimitsWidget(QWidget *parent)
     m_ui->spinBoxInactiveSeedingTimeValue->setEnabled(false);
     m_ui->spinBoxInactiveSeedingTimeValue->setSuffix({});
     m_ui->spinBoxInactiveSeedingTimeValue->clear();
+    m_ui->spinBoxMinSeedsValue->setEnabled(false);
+    m_ui->spinBoxMinSeedsValue->clear();
 
     int prevIndex = UninitializedComboModeIndex;
     connect(m_ui->comboBoxRatioMode, &QComboBox::currentIndexChanged, this
@@ -169,6 +176,12 @@ TorrentShareLimitsWidget::TorrentShareLimitsWidget(QWidget *parent)
             , [this, prevIndex](const int currentIndex) mutable
     {
         onInactiveSeedingTimeLimitModeChanged(currentIndex, prevIndex);
+        prevIndex = currentIndex;
+    });
+    connect(m_ui->comboBoxMinSeedsMode, &QComboBox::currentIndexChanged, this
+            , [this, prevIndex](const int currentIndex) mutable
+    {
+        onMinSeedsModeChanged(currentIndex, prevIndex);
         prevIndex = currentIndex;
     });
 }
@@ -228,7 +241,22 @@ void TorrentShareLimitsWidget::setInactiveSeedingTimeLimit(const int inactiveSee
         m_ui->spinBoxInactiveSeedingTimeValue->setValue(inactiveSeedingTimeLimit);
     }
 }
-
+void TorrentShareLimitsWidget::setMinSeeds(const int minSeeds)
+{
+    if (minSeeds == BitTorrent::DEFAULT_MIN_SEEDS)
+    {
+        m_ui->comboBoxMinSeedsMode->setCurrentIndex(DefaultComboModeIndex);
+    }
+    else if (minSeeds == BitTorrent::NO_MIN_SEEDS)
+    {
+        m_ui->comboBoxMinSeedsMode->setCurrentIndex(UnlimitedComboModeIndex);
+    }
+    else
+    {
+        m_ui->comboBoxMinSeedsMode->setCurrentIndex(AssignedComboModeIndex);
+        m_ui->spinBoxMinSeedsValue->setValue(minSeeds);
+    }
+}
 void TorrentShareLimitsWidget::setShareLimitAction(const BitTorrent::ShareLimitAction action)
 {
     switch (action)
@@ -316,6 +344,18 @@ void TorrentShareLimitsWidget::setDefaults(UsedDefaults usedDefaults, const BitT
             m_ui->spinBoxInactiveSeedingTimeValue->clear();
         }
     }
+    m_defaultMinSeeds = shareLimits.minSeeds;
+    if (m_ui->comboBoxMinSeedsMode->currentIndex() == DefaultComboModeIndex)
+    {
+        if (m_defaultMinSeeds >= 0)
+        {
+            m_ui->spinBoxMinSeedsValue->setValue(m_defaultMinSeeds);
+        }
+        else
+        {
+            m_ui->spinBoxMinSeedsValue->clear();
+        }
+    }
 
     m_defaultShareLimitAction = shareLimits.action;
     m_defaultShareLimitsMode = shareLimits.mode;
@@ -363,6 +403,21 @@ std::optional<int> TorrentShareLimitsWidget::inactiveSeedingTimeLimit() const
         return BitTorrent::NO_SEEDING_TIME_LIMIT;
     case AssignedComboModeIndex:
         return m_ui->spinBoxInactiveSeedingTimeValue->value();
+    default:
+        return std::nullopt;
+    }
+}
+
+std::optional<int> TorrentShareLimitsWidget::minSeeds() const
+{
+    switch (m_ui->comboBoxMinSeedsMode->currentIndex())
+    {
+    case DefaultComboModeIndex:
+        return BitTorrent::DEFAULT_MIN_SEEDS;
+    case UnlimitedComboModeIndex:
+        return BitTorrent::NO_MIN_SEEDS;
+    case AssignedComboModeIndex:
+        return m_ui->spinBoxMinSeedsValue->value();
     default:
         return std::nullopt;
     }
@@ -473,6 +528,27 @@ void TorrentShareLimitsWidget::onInactiveSeedingTimeLimitModeChanged(const int c
     }
 }
 
+void TorrentShareLimitsWidget::onMinSeedsModeChanged(const int currentIndex, const int previousIndex)
+{
+    m_ui->spinBoxMinSeedsValue->setEnabled(currentIndex == AssignedComboModeIndex);
+
+    if (previousIndex == AssignedComboModeIndex)
+        m_minSeeds = m_ui->spinBoxMinSeedsValue->value();
+
+    if (currentIndex == AssignedComboModeIndex)
+    {
+        m_ui->spinBoxMinSeedsValue->setValue(m_minSeeds);
+    }
+    else if ((currentIndex == DefaultComboModeIndex) && (m_defaultMinSeeds >= 0))
+    {
+        m_ui->spinBoxMinSeedsValue->setValue(m_defaultMinSeeds);
+    }
+    else
+    {
+        m_ui->spinBoxMinSeedsValue->clear();
+    }
+}
+
 void TorrentShareLimitsWidget::resetDefaultItemsText()
 {
     if (m_usedDefaults == UsedDefaults::Global)
@@ -480,6 +556,7 @@ void TorrentShareLimitsWidget::resetDefaultItemsText()
         m_ui->comboBoxRatioMode->setItemText(DefaultComboModeIndex, tr("Default"));
         m_ui->comboBoxSeedingTimeMode->setItemText(DefaultComboModeIndex, tr("Default"));
         m_ui->comboBoxInactiveSeedingTimeMode->setItemText(DefaultComboModeIndex, tr("Default"));
+        m_ui->comboBoxMinSeedsMode->setItemText(DefaultComboModeIndex, tr("Default"));
 
         m_ui->comboBoxAction->setItemText(DefaultActionIndex
                 , (m_defaultShareLimitAction == BitTorrent::ShareLimitAction::Default)
@@ -496,6 +573,7 @@ void TorrentShareLimitsWidget::resetDefaultItemsText()
         m_ui->comboBoxRatioMode->setItemText(DefaultComboModeIndex, tr("From category"));
         m_ui->comboBoxSeedingTimeMode->setItemText(DefaultComboModeIndex, tr("From category"));
         m_ui->comboBoxInactiveSeedingTimeMode->setItemText(DefaultComboModeIndex, tr("From category"));
+        m_ui->comboBoxMinSeedsMode->setItemText(DefaultComboModeIndex, tr("From category"));
 
         m_ui->comboBoxAction->setItemText(DefaultActionIndex
                 , (m_defaultShareLimitAction == BitTorrent::ShareLimitAction::Default)

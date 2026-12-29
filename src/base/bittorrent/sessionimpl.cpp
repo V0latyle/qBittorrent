@@ -567,6 +567,8 @@ SessionImpl::SessionImpl(QObject *parent)
         , NO_SEEDING_TIME_LIMIT, lowerLimited(NO_SEEDING_TIME_LIMIT))
     , m_globalMaxInactiveSeedingMinutes(BITTORRENT_SESSION_KEY(u"GlobalMaxInactiveSeedingMinutes"_s)
         , NO_SEEDING_TIME_LIMIT, lowerLimited(NO_SEEDING_TIME_LIMIT))
+    , m_globalMinSeeds(BITTORRENT_SESSION_KEY(u"GlobalMinSeeds"_s)
+        , NO_MIN_SEEDS, lowerLimited(NO_MIN_SEEDS))
     , m_isAddTorrentToQueueTop(BITTORRENT_SESSION_KEY(u"AddTorrentToTopOfQueue"_s), false)
     , m_isAddTorrentStopped(BITTORRENT_SESSION_KEY(u"AddTorrentStopped"_s), false)
     , m_torrentStopCondition(BITTORRENT_SESSION_KEY(u"TorrentStopCondition"_s), Torrent::StopCondition::None)
@@ -657,6 +659,7 @@ SessionImpl::SessionImpl(QObject *parent)
         .ratioLimit = m_globalMaxRatio,
         .seedingTimeLimit = m_globalMaxSeedingMinutes,
         .inactiveSeedingTimeLimit = m_globalMaxInactiveSeedingMinutes,
+        .minSeeds = m_globalMinSeeds,
         .mode = m_shareLimitsMode,
         .action = m_shareLimitAction
     };
@@ -1120,6 +1123,7 @@ ShareLimits SessionImpl::categoryShareLimits(const QString &categoryName) const
     const bool hasDefaults = (categoryShareLimits.ratioLimit == DEFAULT_RATIO_LIMIT)
             || (categoryShareLimits.seedingTimeLimit == DEFAULT_SEEDING_TIME_LIMIT)
             || (categoryShareLimits.inactiveSeedingTimeLimit == DEFAULT_SEEDING_TIME_LIMIT)
+            || (categoryShareLimits.minSeeds == DEFAULT_MIN_SEEDS)
             || (categoryShareLimits.mode == ShareLimitsMode::Default)
             || (categoryShareLimits.action == ShareLimitAction::Default);
     if (!hasDefaults)
@@ -1133,6 +1137,8 @@ ShareLimits SessionImpl::categoryShareLimits(const QString &categoryName) const
             ? categoryShareLimits.seedingTimeLimit : parentCategoryShareLimits.seedingTimeLimit,
         .inactiveSeedingTimeLimit = (categoryShareLimits.inactiveSeedingTimeLimit != DEFAULT_SEEDING_TIME_LIMIT)
             ? categoryShareLimits.inactiveSeedingTimeLimit : parentCategoryShareLimits.inactiveSeedingTimeLimit,
+        .minSeeds = (categoryShareLimits.minSeeds != DEFAULT_MIN_SEEDS)
+            ? categoryShareLimits.minSeeds : parentCategoryShareLimits.minSeeds,
         .mode = (categoryShareLimits.mode != ShareLimitsMode::Default)
             ? categoryShareLimits.mode : parentCategoryShareLimits.mode,
         .action = (categoryShareLimits.action != ShareLimitAction::Default)
@@ -1378,6 +1384,7 @@ void SessionImpl::setShareLimits(ShareLimits shareLimits)
         m_globalMaxRatio = shareLimits.ratioLimit;
         m_globalMaxSeedingMinutes = shareLimits.seedingTimeLimit;
         m_globalMaxInactiveSeedingMinutes = shareLimits.inactiveSeedingTimeLimit;
+        m_globalMinSeeds = shareLimits.minSeeds;
         m_shareLimitAction = shareLimits.action;
         m_shareLimitsMode = shareLimits.mode;
 
@@ -2519,97 +2526,34 @@ void SessionImpl::processTorrentShareLimits(TorrentImpl *torrent)
     // If all share limits are disabled, there is nothing to check
     if ((shareLimits.ratioLimit < 0)
             && (shareLimits.seedingTimeLimit < 0)
-            && (shareLimits.inactiveSeedingTimeLimit < 0))
+            && (shareLimits.inactiveSeedingTimeLimit < 0)
+            && (shareLimits.minSeeds < 0))
     {
         return;
     }
 
-    bool reached = false;
-    QString description;
+    const qreal ratio = torrent->realRatio();
+    const qlonglong seedingTimeInMinutes = torrent->finishedTime() / 60;
+    const qlonglong inactiveSeedingTimeInMinutes = torrent->timeSinceActivity() / 60;
+    const int seedsCount = std::max(torrent->totalSeedsCount(), torrent->seedsCount());
+    const bool reached = isShareLimitReached(shareLimits, ratio, seedingTimeInMinutes, inactiveSeedingTimeInMinutes, seedsCount);
 
-    if (shareLimits.mode == ShareLimitsMode::MatchAny)
+    QString description = tr("Torrent reached the share limit(s).");
+    if (reached && (shareLimits.mode == ShareLimitsMode::MatchAny))
     {
-        if (const qreal ratio = torrent->realRatio();
-            (shareLimits.ratioLimit >= 0) && (ratio >= shareLimits.ratioLimit))
-        {
-            reached = true;
+        if ((shareLimits.ratioLimit >= 0) && (ratio >= shareLimits.ratioLimit))
             description = tr("Torrent reached the share ratio limit.");
-        }
-        else if (const qlonglong seedingTimeInMinutes = torrent->finishedTime() / 60;
-            (shareLimits.seedingTimeLimit >= 0) && (seedingTimeInMinutes >= shareLimits.seedingTimeLimit))
-        {
-            reached = true;
+        else if ((shareLimits.seedingTimeLimit >= 0) && (seedingTimeInMinutes >= shareLimits.seedingTimeLimit))
             description = tr("Torrent reached the seeding time limit.");
-        }
-        else if (const qlonglong inactiveSeedingTimeInMinutes = torrent->timeSinceActivity() / 60;
-            (shareLimits.inactiveSeedingTimeLimit >= 0) && (inactiveSeedingTimeInMinutes >= shareLimits.inactiveSeedingTimeLimit))
-        {
-            reached = true;
+        else if ((shareLimits.inactiveSeedingTimeLimit >= 0)
+            && (inactiveSeedingTimeInMinutes >= shareLimits.inactiveSeedingTimeLimit))
             description = tr("Torrent reached the inactive seeding time limit.");
-        }
+        else
+            description = tr("Torrent reached the minimum seeds limit.");
     }
-    else if (shareLimits.mode == ShareLimitsMode::MatchAll)
+    else if (reached && (shareLimits.mode == ShareLimitsMode::Layered))
     {
-        reached = true;
-        description = tr("Torrent reached the share limit(s).");
-
-        if (const qreal ratio = torrent->realRatio();
-            (shareLimits.ratioLimit >= 0) && (ratio < shareLimits.ratioLimit))
-        {
-            reached = false;
-        }
-        else if (const qlonglong seedingTimeInMinutes = torrent->finishedTime() / 60;
-            (shareLimits.seedingTimeLimit >= 0) && (seedingTimeInMinutes < shareLimits.seedingTimeLimit))
-        {
-            reached = false;
-        }
-        else if (const qlonglong inactiveSeedingTimeInMinutes = torrent->timeSinceActivity() / 60;
-            (shareLimits.inactiveSeedingTimeLimit >= 0) && (inactiveSeedingTimeInMinutes < shareLimits.inactiveSeedingTimeLimit))
-        {
-            reached = false;
-        }
-    }
-    else if (shareLimits.mode == ShareLimitsMode::Layered)
-    {
-        const qreal ratio = torrent->realRatio();
-        const qlonglong seedingTimeInMinutes = torrent->finishedTime() / 60;
-        const qlonglong inactiveSeedingTimeInMinutes = torrent->timeSinceActivity() / 60;
-
-        const bool ratioReached = (shareLimits.ratioLimit >= 0) && (ratio >= shareLimits.ratioLimit);
-        const bool seedingTimeReached = (shareLimits.seedingTimeLimit >= 0) && (seedingTimeInMinutes >= shareLimits.seedingTimeLimit);
-
-        // Primary condition: Ratio OR Seeding Time (if configured)
-        const bool primaryReached = ratioReached || seedingTimeReached;
-
-        // Secondary condition: Inactive Seeding Time (if configured)
-        const bool inactiveReached = (shareLimits.inactiveSeedingTimeLimit >= 0) && (inactiveSeedingTimeInMinutes >= shareLimits.inactiveSeedingTimeLimit);
-
-        if (primaryReached && inactiveReached)
-        {
-            reached = true;
-            description = tr("Torrent reached the layered share limit (primary + inactive).");
-        }
-    }
-    else
-    {
-        reached = true;
-        description = tr("Torrent reached the share limit(s).");
-
-        if (const qreal ratio = torrent->realRatio();
-            (shareLimits.ratioLimit >= 0) && (ratio < shareLimits.ratioLimit))
-        {
-            reached = false;
-        }
-        else if (const qlonglong seedingTimeInMinutes = torrent->finishedTime() / 60;
-            (shareLimits.seedingTimeLimit >= 0) && (seedingTimeInMinutes < shareLimits.seedingTimeLimit))
-        {
-            reached = false;
-        }
-        else if (const qlonglong inactiveSeedingTimeInMinutes = torrent->timeSinceActivity() / 60;
-            (shareLimits.inactiveSeedingTimeLimit >= 0) && (inactiveSeedingTimeInMinutes < shareLimits.inactiveSeedingTimeLimit))
-        {
-            reached = false;
-        }
+        description = tr("Torrent reached the layered share limit.");
     }
 
     if (reached)
@@ -5534,13 +5478,15 @@ void SessionImpl::updateShareLimitsTimer()
         const ShareLimits shareLimits = torrent->effectiveShareLimits();
         return (shareLimits.ratioLimit >= 0)
                 || (shareLimits.seedingTimeLimit >= 0)
-                || (shareLimits.inactiveSeedingTimeLimit >= 0);
+                || (shareLimits.inactiveSeedingTimeLimit >= 0)
+                || (shareLimits.minSeeds >= 0);
     });
 
     const ShareLimits shareLimits = this->shareLimits();
     if ((shareLimits.ratioLimit == NO_RATIO_LIMIT)
         && (shareLimits.seedingTimeLimit == NO_SEEDING_TIME_LIMIT)
         && (shareLimits.inactiveSeedingTimeLimit == NO_SEEDING_TIME_LIMIT)
+        && (shareLimits.minSeeds == NO_MIN_SEEDS)
         && !hasPerTorrentShareLimits)
     {
         if (m_seedingLimitTimer->isActive())
@@ -6345,7 +6291,8 @@ TorrentImpl *SessionImpl::createTorrent(const lt::torrent_handle &nativeHandle, 
     if (!m_seedingLimitTimer->isActive()
         && ((torrentShareLimits.ratioLimit >= 0)
             || (torrentShareLimits.seedingTimeLimit >= 0)
-            || (torrentShareLimits.inactiveSeedingTimeLimit >= 0)))
+            || (torrentShareLimits.inactiveSeedingTimeLimit >= 0)
+            || (torrentShareLimits.minSeeds >= 0)))
     {
         m_seedingLimitTimer->start();
     }

@@ -39,6 +39,9 @@ namespace BitTorrent
     inline const int DEFAULT_SEEDING_TIME_LIMIT = -2;
     inline const int NO_SEEDING_TIME_LIMIT = -1;
 
+    inline const int DEFAULT_MIN_SEEDS = -2;
+    inline const int NO_MIN_SEEDS = -1;
+
     // Using `Q_ENUM_NS()` without a wrapper namespace in our case is not advised
     // since `Q_NAMESPACE` cannot be used when the same namespace resides at different files.
     // https://www.kdab.com/new-qt-5-8-meta-object-support-namespaces/#comment-143779
@@ -77,6 +80,7 @@ namespace BitTorrent
         qreal ratioLimit = DEFAULT_RATIO_LIMIT;
         int seedingTimeLimit = DEFAULT_SEEDING_TIME_LIMIT;
         int inactiveSeedingTimeLimit = DEFAULT_SEEDING_TIME_LIMIT;
+        int minSeeds = DEFAULT_MIN_SEEDS;
 
         ShareLimitsMode mode = ShareLimitsMode::Default;
 
@@ -84,4 +88,41 @@ namespace BitTorrent
 
         friend bool operator==(const ShareLimits &lhs, const ShareLimits &rhs) = default;
     };
+
+    inline bool isShareLimitReached(const ShareLimits &shareLimits, const qreal ratio
+            , const qint64 seedingTimeInMinutes, const qint64 inactiveSeedingTimeInMinutes, const int seedsCount)
+    {
+        const bool hasRatioLimit = (shareLimits.ratioLimit >= 0);
+        const bool hasSeedingTimeLimit = (shareLimits.seedingTimeLimit >= 0);
+        const bool hasInactiveSeedingTimeLimit = (shareLimits.inactiveSeedingTimeLimit >= 0);
+        const bool hasMinSeedsLimit = (shareLimits.minSeeds >= 0);
+
+        const bool ratioReached = hasRatioLimit && (ratio >= shareLimits.ratioLimit);
+        const bool seedingTimeReached = hasSeedingTimeLimit && (seedingTimeInMinutes >= shareLimits.seedingTimeLimit);
+        const bool inactiveSeedingTimeReached = hasInactiveSeedingTimeLimit
+            && (inactiveSeedingTimeInMinutes >= shareLimits.inactiveSeedingTimeLimit);
+        const bool minSeedsReached = hasMinSeedsLimit
+            && ((shareLimits.minSeeds == 0) || (seedsCount >= shareLimits.minSeeds));
+        const bool hasAnyLimit = hasRatioLimit || hasSeedingTimeLimit || hasInactiveSeedingTimeLimit || hasMinSeedsLimit;
+
+        switch (shareLimits.mode)
+        {
+        case ShareLimitsMode::MatchAny:
+            return ratioReached || seedingTimeReached || inactiveSeedingTimeReached || minSeedsReached;
+        case ShareLimitsMode::Layered:
+            return hasAnyLimit
+                && (!(hasRatioLimit || hasSeedingTimeLimit) || ratioReached || seedingTimeReached)
+                && (!hasInactiveSeedingTimeLimit || inactiveSeedingTimeReached)
+                && (!hasMinSeedsLimit || minSeedsReached);
+        case ShareLimitsMode::MatchAll:
+        case ShareLimitsMode::Default:
+            return hasAnyLimit
+                && (!hasRatioLimit || ratioReached)
+                && (!hasSeedingTimeLimit || seedingTimeReached)
+                && (!hasInactiveSeedingTimeLimit || inactiveSeedingTimeReached)
+                && (!hasMinSeedsLimit || minSeedsReached);
+        }
+
+        return false;
+    }
 }
