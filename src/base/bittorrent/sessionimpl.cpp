@@ -2553,7 +2553,7 @@ void SessionImpl::processTorrentShareLimits(TorrentImpl *torrent)
     }
     else if (reached && (shareLimits.mode == ShareLimitsMode::Layered))
     {
-        description = tr("Torrent reached the layered share limit (primary + inactive + minimum seeds).");
+        description = tr("Torrent reached the layered share limit.");
     }
 
     if (reached)

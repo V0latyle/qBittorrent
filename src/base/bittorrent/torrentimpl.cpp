@@ -1418,13 +1418,19 @@ qlonglong TorrentImpl::eta() const
         const int knownSeedsCount = std::max(totalSeedsCount(), seedsCount());
         const bool minSeedsReached = (shareLimits.minSeeds < 0) || (shareLimits.minSeeds == 0)
             || (knownSeedsCount >= shareLimits.minSeeds);
+        const bool hasAnyShareLimit = (shareLimits.ratioLimit >= 0) || (shareLimits.seedingTimeLimit >= 0)
+            || (shareLimits.inactiveSeedingTimeLimit >= 0) || (shareLimits.minSeeds >= 0);
+        if (!hasAnyShareLimit)
+            return MAX_ETA;
+
         QList<qint64> etaList;
 
         if (shareLimits.mode == ShareLimitsMode::Layered)
         {
+            const bool hasPrimaryLimit = (shareLimits.ratioLimit >= 0) || (shareLimits.seedingTimeLimit >= 0);
             const bool ratioReached = (shareLimits.ratioLimit >= 0) && (realRatio() >= shareLimits.ratioLimit);
             const bool seedingTimeReached = (shareLimits.seedingTimeLimit >= 0) && ((finishedTime() / 60) >= shareLimits.seedingTimeLimit);
-            const bool primaryReached = ratioReached || seedingTimeReached;
+            const bool primaryReached = !hasPrimaryLimit || ratioReached || seedingTimeReached;
 
             // Phase 1: Primary stage (Ratio OR Seeding Time) not yet met
             if (!primaryReached)

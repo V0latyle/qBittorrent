@@ -62,6 +62,33 @@ private slots:
         QVERIFY(isShareLimitReached(limits, 2, 0, 30, -1));
     }
 
+    void testDisabledSecondaryAndPrimaryLimitsAreIgnored() const
+    {
+        const ShareLimits limits {
+            .ratioLimit = NO_RATIO_LIMIT,
+            .seedingTimeLimit = NO_SEEDING_TIME_LIMIT,
+            .inactiveSeedingTimeLimit = NO_SEEDING_TIME_LIMIT,
+            .minSeeds = 5,
+            .mode = ShareLimitsMode::Layered
+        };
+
+        QVERIFY(!isShareLimitReached(limits, 0, 0, 0, 4));
+        QVERIFY(isShareLimitReached(limits, 0, 0, 0, 5));
+    }
+
+    void testAllDisabledLimitsDoNotTriggerLayeredMode() const
+    {
+        const ShareLimits limits {
+            .ratioLimit = NO_RATIO_LIMIT,
+            .seedingTimeLimit = NO_SEEDING_TIME_LIMIT,
+            .inactiveSeedingTimeLimit = NO_SEEDING_TIME_LIMIT,
+            .minSeeds = NO_MIN_SEEDS,
+            .mode = ShareLimitsMode::Layered
+        };
+
+        QVERIFY(!isShareLimitReached(limits, 0, 0, 0, 100));
+    }
+
     void testMinimumSeedsParticipatesInMatchModes() const
     {
         const ShareLimits anyLimits {

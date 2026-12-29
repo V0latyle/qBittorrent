@@ -103,19 +103,20 @@ namespace BitTorrent
             && (inactiveSeedingTimeInMinutes >= shareLimits.inactiveSeedingTimeLimit);
         const bool minSeedsReached = hasMinSeedsLimit
             && ((shareLimits.minSeeds == 0) || (seedsCount >= shareLimits.minSeeds));
+        const bool hasAnyLimit = hasRatioLimit || hasSeedingTimeLimit || hasInactiveSeedingTimeLimit || hasMinSeedsLimit;
 
         switch (shareLimits.mode)
         {
         case ShareLimitsMode::MatchAny:
             return ratioReached || seedingTimeReached || inactiveSeedingTimeReached || minSeedsReached;
         case ShareLimitsMode::Layered:
-            return (hasRatioLimit || hasSeedingTimeLimit)
-                && (ratioReached || seedingTimeReached)
-                && inactiveSeedingTimeReached
+            return hasAnyLimit
+                && (!(hasRatioLimit || hasSeedingTimeLimit) || ratioReached || seedingTimeReached)
+                && (!hasInactiveSeedingTimeLimit || inactiveSeedingTimeReached)
                 && (!hasMinSeedsLimit || minSeedsReached);
         case ShareLimitsMode::MatchAll:
         case ShareLimitsMode::Default:
-            return (hasRatioLimit || hasSeedingTimeLimit || hasInactiveSeedingTimeLimit || hasMinSeedsLimit)
+            return hasAnyLimit
                 && (!hasRatioLimit || ratioReached)
                 && (!hasSeedingTimeLimit || seedingTimeReached)
                 && (!hasInactiveSeedingTimeLimit || inactiveSeedingTimeReached)
