@@ -48,19 +48,19 @@
     </message>
     <message>
         <source>Metadata received</source>
-        <translation type="unfinished" />
+        <translation>Metadata diterima</translation>
     </message>
     <message>
         <source>Files checked</source>
-        <translation type="unfinished" />
+        <translation>Fail diperiksa</translation>
     </message>
     <message>
         <source>Stop condition:</source>
-        <translation type="unfinished" />
+        <translation>Keadaan henti:</translation>
     </message>
     <message>
         <source>None</source>
-        <translation type="unfinished" />
+        <translation>Tiada</translation>
     </message>
     <message>
         <source>Add to top of queue</source>
@@ -84,7 +84,7 @@
     </message>
     <message>
         <source>Info hash v1:</source>
-        <translation type="unfinished" />
+        <translation>Cincangan maklumat v1:</translation>
     </message>
     <message>
         <source>Rename torrent</source>
@@ -132,7 +132,7 @@
     </message>
     <message>
         <source>Use another path for incomplete torrent</source>
-        <translation type="unfinished" />
+        <translation>Guna laluan lain untuk torrent tidak lengkap</translation>
     </message>
     <message>
         <source>Date:</source>
@@ -172,11 +172,11 @@
     </message>
     <message>
         <source>Info hash v2:</source>
-        <translation type="unfinished" />
+        <translation>Cincangan maklumat v2:</translation>
     </message>
     <message>
         <source>Tags:</source>
-        <translation type="unfinished" />
+        <translation>Tag:</translation>
     </message>
     <message>
         <source>Files</source>
@@ -197,7 +197,7 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Seed mode</source>
-        <translation type="unfinished" />
+        <translation>Mod semai</translation>
     </message>
     <message>
         <source>Download</source>
@@ -972,10 +972,6 @@ The piece hash will be checked when it is requested for the first time by a peer
     <message>
         <source>Update my dynamic domain name</source>
         <translation>Kemaskini nama domain dinamik saya</translation>
-    </message>
-    <message>
-        <source>Keep incomplete torrents in:</source>
-        <translation type="vanished">Kekalkan torrent tidak selesai dalam:</translation>
     </message>
     <message>
         <source>Pre-allocate disk space for all files</source>
@@ -1785,7 +1781,7 @@ Guna ';' untuk asingkan masukan berbilang. Boleh guna kad liar '*'.</translation
     </message>
     <message>
         <source>Files checked</source>
-        <translation type="unfinished" />
+        <translation>Fail diperiksa</translation>
     </message>
     <message>
         <source>Enable port forwarding for embedded tracker:</source>
@@ -1797,7 +1793,7 @@ Guna ';' untuk asingkan masukan berbilang. Boleh guna kad liar '*'.</translation
     </message>
     <message>
         <source>Metadata received</source>
-        <translation type="unfinished" />
+        <translation>Metadata diterima</translation>
     </message>
     <message>
         <source>Torrent stop condition:</source>
@@ -1805,7 +1801,7 @@ Guna ';' untuk asingkan masukan berbilang. Boleh guna kad liar '*'.</translation
     </message>
     <message>
         <source>None</source>
-        <translation type="unfinished" />
+        <translation>Tiada</translation>
     </message>
     <message>
         <source>Example: 172.17.32.0/24, fdff:ffff:c8::/40</source>
@@ -2480,30 +2476,6 @@ Guna ';' untuk asingkan masukan berbilang. Boleh guna kad liar '*'.</translation
         <translation type="unfinished" />
     </message>
     <message>
-        <source>Attempted to send test email.\nCheck your inbox to confirm success.\nCheck the Execution Log for errors.</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <source>All the above</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <source>Confirm removal of all tags:</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <source>Also delete .torrent files whose addition was cancelled</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <source>Also when addition is cancelled</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <source>Use another path for incomplete torrents:</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
         <source>Confirm removal of tracker from all torrents:</source>
         <translation type="unfinished" />
     </message>
@@ -2512,19 +2484,27 @@ Guna ';' untuk asingkan masukan berbilang. Boleh guna kad liar '*'.</translation
         <translation type="unfinished" />
     </message>
     <message>
-        <source>Blacklist filtered file names from being downloaded from torrent(s).
-Files matching any of the filters in this list will have their priority automatically set to &amp;quot;Do not download&amp;quot;.
-
-Use newlines to separate multiple entries. Can use wildcards as outlined below.
-*: matches zero or more of any characters.
-?: matches any single character.
-[...]: sets of characters can be represented in square brackets.
-
-Examples
-*.exe: filter '.exe' file extension.
-readme.txt: filter exact file name.
-?.txt: filter 'a.txt', 'b.txt' but not 'aa.txt'.
-readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</source>
+        <source>All the above</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <source>Also when addition is cancelled</source>
+        <translation>Juga bila penambahan dibatalkan</translation>
+    </message>
+    <message>
+        <source>Also delete .torrent files whose addition was cancelled</source>
+        <translation>Juga pada fail .torrent yang mana penambahannya telah dibatalkan</translation>
+    </message>
+    <message>
+        <source>Use another path for incomplete torrents:</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <source>Confirm removal of all tags:</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <source>Attempted to send test email.\nCheck your inbox to confirm success.\nCheck the Execution Log for errors.</source>
         <translation type="unfinished" />
     </message>
 </context>
@@ -3856,7 +3836,7 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>Remove all tags from selected torrents?</source>
-        <translation type="unfinished" />
+        <translation>Buang semua tag dari torrent terpilih?</translation>
     </message>
 </context>
 <context>
@@ -3918,15 +3898,15 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
         <translation type="unfinished" />
     </message>
     <message>
-        <source>Match any limit</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
         <source>Default (Match any limit)</source>
         <translation type="unfinished" />
     </message>
     <message>
         <source>Match all the limits</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <source>Match any limit</source>
         <translation type="unfinished" />
     </message>
 </context>
@@ -4025,10 +4005,6 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     <message>
         <source>%1y %2d</source>
         <translation>%1t %2h</translation>
-    </message>
-    <message>
-        <source>%1s</source>
-        <translation type="unfinished" />
     </message>
 </context>
 <context>
@@ -4242,7 +4218,7 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>Url</source>
-        <translation type="vanished">Url</translation>
+        <translation>Url</translation>
     </message>
     <message>
         <source>Enabled</source>
@@ -4259,10 +4235,6 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     <message>
         <source>No</source>
         <translation>Tidak</translation>
-    </message>
-    <message>
-        <source>URL</source>
-        <translation type="unfinished" />
     </message>
 </context>
 <context>
@@ -4397,10 +4369,6 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
         <translation>Penterjemah</translation>
     </message>
     <message>
-        <source>qBittorrent was built with the following libraries:</source>
-        <translation>qBittorrent telah dibina dengan pustaka berikut:</translation>
-    </message>
-    <message>
         <source>Nationality:</source>
         <translation>Kerakyatan:</translation>
     </message>
@@ -4414,7 +4382,7 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>Authors</source>
-        <translation type="unfinished" />
+        <translation>Pengarang</translation>
     </message>
     <message>
         <source>France</source>
@@ -4426,6 +4394,10 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>qBittorrent icon</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <source>qBittorrent is using the following libraries:</source>
         <translation type="unfinished" />
     </message>
 </context>
@@ -4673,11 +4645,11 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
         <translation type="unfinished" />
     </message>
     <message>
-        <source>Open separate download windows</source>
+        <source>Open shared download window</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <source>Open shared download window</source>
+        <source>Open separate download windows</source>
         <translation type="unfinished" />
     </message>
 </context>

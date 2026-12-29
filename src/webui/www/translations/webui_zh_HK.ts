@@ -974,10 +974,6 @@ The piece hash will be checked when it is requested for the first time by a peer
         <translation>更新動態域名</translation>
     </message>
     <message>
-        <source>Keep incomplete torrents in:</source>
-        <translation type="vanished">未完成Torrent存放於：</translation>
-    </message>
-    <message>
         <source>Pre-allocate disk space for all files</source>
         <translation>預先分配檔案的磁碟空間</translation>
     </message>
@@ -2480,30 +2476,6 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <source>Attempted to send test email.\nCheck your inbox to confirm success.\nCheck the Execution Log for errors.</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <source>All the above</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <source>Confirm removal of all tags:</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <source>Also delete .torrent files whose addition was cancelled</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <source>Also when addition is cancelled</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <source>Use another path for incomplete torrents:</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
         <source>Confirm removal of tracker from all torrents:</source>
         <translation type="unfinished" />
     </message>
@@ -2512,19 +2484,27 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <source>Blacklist filtered file names from being downloaded from torrent(s).
-Files matching any of the filters in this list will have their priority automatically set to &amp;quot;Do not download&amp;quot;.
-
-Use newlines to separate multiple entries. Can use wildcards as outlined below.
-*: matches zero or more of any characters.
-?: matches any single character.
-[...]: sets of characters can be represented in square brackets.
-
-Examples
-*.exe: filter '.exe' file extension.
-readme.txt: filter exact file name.
-?.txt: filter 'a.txt', 'b.txt' but not 'aa.txt'.
-readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</source>
+        <source>All the above</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <source>Also when addition is cancelled</source>
+        <translation>也當「加入」被取消時</translation>
+    </message>
+    <message>
+        <source>Also delete .torrent files whose addition was cancelled</source>
+        <translation>取消「加入」Torrent動作時，同時刪除相關Torrent檔</translation>
+    </message>
+    <message>
+        <source>Use another path for incomplete torrents:</source>
+        <translation>使用其他路徑取得不完整的 torrents：</translation>
+    </message>
+    <message>
+        <source>Confirm removal of all tags:</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <source>Attempted to send test email.\nCheck your inbox to confirm success.\nCheck the Execution Log for errors.</source>
         <translation type="unfinished" />
     </message>
 </context>
@@ -3856,7 +3836,7 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>Remove all tags from selected torrents?</source>
-        <translation type="unfinished" />
+        <translation>從所選Torrent清除全部標籤？</translation>
     </message>
 </context>
 <context>
@@ -3918,15 +3898,15 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
         <translation type="unfinished" />
     </message>
     <message>
-        <source>Match any limit</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
         <source>Default (Match any limit)</source>
         <translation type="unfinished" />
     </message>
     <message>
         <source>Match all the limits</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <source>Match any limit</source>
         <translation type="unfinished" />
     </message>
 </context>
@@ -4025,10 +4005,6 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     <message>
         <source>%1y %2d</source>
         <translation>%1 年 %2 日</translation>
-    </message>
-    <message>
-        <source>%1s</source>
-        <translation type="unfinished" />
     </message>
 </context>
 <context>
@@ -4242,7 +4218,7 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>Url</source>
-        <translation type="vanished">網址</translation>
+        <translation>網址</translation>
     </message>
     <message>
         <source>Enabled</source>
@@ -4259,10 +4235,6 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     <message>
         <source>No</source>
         <translation>否</translation>
-    </message>
-    <message>
-        <source>URL</source>
-        <translation type="unfinished" />
     </message>
 </context>
 <context>
@@ -4397,10 +4369,6 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
         <translation>翻譯</translation>
     </message>
     <message>
-        <source>qBittorrent was built with the following libraries:</source>
-        <translation>qBittorrent使用下列函式庫建立：</translation>
-    </message>
-    <message>
         <source>Nationality:</source>
         <translation>國家：</translation>
     </message>
@@ -4426,6 +4394,10 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>qBittorrent icon</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <source>qBittorrent is using the following libraries:</source>
         <translation type="unfinished" />
     </message>
 </context>
@@ -4673,11 +4645,11 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
         <translation type="unfinished" />
     </message>
     <message>
-        <source>Open separate download windows</source>
+        <source>Open shared download window</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <source>Open shared download window</source>
+        <source>Open separate download windows</source>
         <translation type="unfinished" />
     </message>
 </context>

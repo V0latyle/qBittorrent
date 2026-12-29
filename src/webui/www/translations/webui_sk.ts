@@ -193,11 +193,12 @@
     <message>
         <source>If set, qBittorrent will assume that all files are present for this torrent and that they all match the hashes in the torrent file. The use case for this mode is if a torrent is created and seeded, or if the user already knows that all the files are complete, this is a way to perform only basic file checks and skip initial hash checks.
 The piece hash will be checked when it is requested for the first time by a peer. If a hash check fails, all files in this torrent will be rechecked.</source>
-        <translation type="unfinished" />
+        <translation>Ak je tento režim zapnutý, qBittorrent bude predpokladať, že všetky súbory pre tento torrent sú dostupné a že sa všetky zhodujú s hashmi v súbore torrentu. Príkladom použitia tohto režimu je, ak torrent je vytvorený a seedovaný, alebo ak už používateľ vie, že všetky súbory sú dokončené, tak toto je spôsob ako vykonať iba základnú kontrolu súborov a preskočiť úvodnú kontrolu hashov.
+Hash istej časti bude skontrolovaný pri prvom vyžiadaní peerom. Ak kontrola hashu zlyhá, všetky súbory v tomto torrente budú opätovne skontrolované.</translation>
     </message>
     <message>
         <source>Seed mode</source>
-        <translation type="unfinished" />
+        <translation>Režim seedovania</translation>
     </message>
     <message>
         <source>Download</source>
@@ -263,7 +264,7 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Force start torrents</source>
-        <translation type="unfinished" />
+        <translation>Vynútiť spustenie torrentov</translation>
     </message>
 </context>
 <context>
@@ -668,7 +669,7 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Add Torrent Link...</source>
-        <translation>Pridať torrentový súbor...</translation>
+        <translation>Pridať odkaz na torrent...</translation>
     </message>
     <message>
         <source>Yes</source>
@@ -972,10 +973,6 @@ The piece hash will be checked when it is requested for the first time by a peer
     <message>
         <source>Update my dynamic domain name</source>
         <translation>Aktualizovať môj dynamický doménový názov</translation>
-    </message>
-    <message>
-        <source>Keep incomplete torrents in:</source>
-        <translation type="vanished">Ponechať neúplné torrenty v:</translation>
     </message>
     <message>
         <source>Pre-allocate disk space for all files</source>
@@ -2480,30 +2477,6 @@ Použite ';' pre oddelenie viacerých položiek. Môžete použiť masku '*'.</t
         <translation type="unfinished" />
     </message>
     <message>
-        <source>Attempted to send test email.\nCheck your inbox to confirm success.\nCheck the Execution Log for errors.</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <source>All the above</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <source>Confirm removal of all tags:</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <source>Also delete .torrent files whose addition was cancelled</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <source>Also when addition is cancelled</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <source>Use another path for incomplete torrents:</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
         <source>Confirm removal of tracker from all torrents:</source>
         <translation type="unfinished" />
     </message>
@@ -2512,19 +2485,27 @@ Použite ';' pre oddelenie viacerých položiek. Môžete použiť masku '*'.</t
         <translation type="unfinished" />
     </message>
     <message>
-        <source>Blacklist filtered file names from being downloaded from torrent(s).
-Files matching any of the filters in this list will have their priority automatically set to &amp;quot;Do not download&amp;quot;.
-
-Use newlines to separate multiple entries. Can use wildcards as outlined below.
-*: matches zero or more of any characters.
-?: matches any single character.
-[...]: sets of characters can be represented in square brackets.
-
-Examples
-*.exe: filter '.exe' file extension.
-readme.txt: filter exact file name.
-?.txt: filter 'a.txt', 'b.txt' but not 'aa.txt'.
-readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</source>
+        <source>All the above</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <source>Also when addition is cancelled</source>
+        <translation>Vymazať tiež ak bolo pridanie zrušené</translation>
+    </message>
+    <message>
+        <source>Also delete .torrent files whose addition was cancelled</source>
+        <translation>Vymazať tiež .torrent súbory, ktorých pridanie zlyhalo</translation>
+    </message>
+    <message>
+        <source>Use another path for incomplete torrents:</source>
+        <translation>Pre nedokončené torrenty použiť inú cestu:</translation>
+    </message>
+    <message>
+        <source>Confirm removal of all tags:</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <source>Attempted to send test email.\nCheck your inbox to confirm success.\nCheck the Execution Log for errors.</source>
         <translation type="unfinished" />
     </message>
 </context>
@@ -3205,7 +3186,7 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>Force start torrents</source>
-        <translation type="unfinished" />
+        <translation>Vynútiť spustenie torrentov</translation>
     </message>
 </context>
 <context>
@@ -3856,7 +3837,7 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>Remove all tags from selected torrents?</source>
-        <translation type="unfinished" />
+        <translation>Odstrániť všetky štítky z vybratých torrentov?</translation>
     </message>
 </context>
 <context>
@@ -3918,15 +3899,15 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
         <translation type="unfinished" />
     </message>
     <message>
-        <source>Match any limit</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
         <source>Default (Match any limit)</source>
         <translation type="unfinished" />
     </message>
     <message>
         <source>Match all the limits</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <source>Match any limit</source>
         <translation type="unfinished" />
     </message>
 </context>
@@ -4025,10 +4006,6 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     <message>
         <source>%1y %2d</source>
         <translation>%1y %2d</translation>
-    </message>
-    <message>
-        <source>%1s</source>
-        <translation type="unfinished" />
     </message>
 </context>
 <context>
@@ -4242,7 +4219,7 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>Url</source>
-        <translation type="vanished">Url</translation>
+        <translation>Url</translation>
     </message>
     <message>
         <source>Enabled</source>
@@ -4259,10 +4236,6 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     <message>
         <source>No</source>
         <translation>Nie</translation>
-    </message>
-    <message>
-        <source>URL</source>
-        <translation type="unfinished" />
     </message>
 </context>
 <context>
@@ -4328,7 +4301,7 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>Force start torrents</source>
-        <translation type="unfinished" />
+        <translation>Vynútiť spustenie torrentov</translation>
     </message>
 </context>
 <context>
@@ -4397,10 +4370,6 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
         <translation>Prekladatelia</translation>
     </message>
     <message>
-        <source>qBittorrent was built with the following libraries:</source>
-        <translation>qBittorrent bol vytvorený s následujúcimi knižnicami:</translation>
-    </message>
-    <message>
         <source>Nationality:</source>
         <translation>Národonosť:</translation>
     </message>
@@ -4410,7 +4379,7 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>The free IP to Country Lite database by DB-IP is used for resolving the countries of peers. The database is licensed under the Creative Commons Attribution 4.0 International License</source>
-        <translation>Bezplatná databáza IP to Country Lite od DB-IP sa používa na riešenie krajín peerov. Databáza je licencovaná podľa medzinárodnej licencie Creative Commons Attribution 4.0</translation>
+        <translation>Bezplatná databáza IP to Country Lite od DB-IP sa používa na zisťovanie krajín peerov. Databáza je licencovaná podľa medzinárodnej licencie Creative Commons Attribution 4.0</translation>
     </message>
     <message>
         <source>Authors</source>
@@ -4427,6 +4396,10 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     <message>
         <source>qBittorrent icon</source>
         <translation>Ikona qBittorrentu</translation>
+    </message>
+    <message>
+        <source>qBittorrent is using the following libraries:</source>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>
@@ -4673,11 +4646,11 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
         <translation type="unfinished" />
     </message>
     <message>
-        <source>Open separate download windows</source>
+        <source>Open shared download window</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <source>Open shared download window</source>
+        <source>Open separate download windows</source>
         <translation type="unfinished" />
     </message>
 </context>
@@ -4998,7 +4971,7 @@ Podporuje formáty: S01E01, 1x1, 2017.12.31 a 31.12.2017 (podporuje aj formáty 
     </message>
     <message>
         <source>Force start torrents</source>
-        <translation type="unfinished" />
+        <translation>Vynútiť spustenie torrentov</translation>
     </message>
 </context>
 <context>

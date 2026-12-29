@@ -975,10 +975,6 @@ The piece hash will be checked when it is requested for the first time by a peer
         <translation>Обновлять моё динамическое доменное имя</translation>
     </message>
     <message>
-        <source>Keep incomplete torrents in:</source>
-        <translation type="vanished">Хранить неполные торренты в:</translation>
-    </message>
-    <message>
         <source>Pre-allocate disk space for all files</source>
         <translation>Предварительно выделять место на диске для всех файлов</translation>
     </message>
@@ -2373,10 +2369,6 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
         <translation>Разрешать несколько соединений с одним ИД пира:</translation>
     </message>
     <message>
-        <source>Attempted to send test email.&lt;br&gt;Check your inbox to confirm success.&lt;br&gt;Check the Execution Log for errors.</source>
-        <translation type="vanished">Предпринята попытка отправки проверочного письма.&lt;br&gt;Проверьте входящие для подтверждения успеха.&lt;br&gt;Проверьте журнал работы на наличие ошибок.</translation>
-    </message>
-    <message>
         <source>Sessions count limit:</source>
         <translation>Предел числа сеансов:</translation>
     </message>
@@ -2410,7 +2402,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
     </message>
     <message>
         <source>Display torrent content and some options</source>
-        <translation>Отображать содержимое торрента и дополнительные настройки</translation>
+        <translation>Отображать содержимое торрента и дополнительные настройки</translation>
     </message>
     <message>
         <source>Separate multiple email addresses within each email with a comma.</source>
@@ -2485,52 +2477,36 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
         <translation>a@x.com;b@y.com,c@z.com — отправить два письма: первое только на a@x.com, второе сразу на b@y.com и c@z.com</translation>
     </message>
     <message>
-        <source>Attempted to send test email.\nCheck your inbox to confirm success.\nCheck the Execution Log for errors.</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <source>All the above</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <source>Confirm removal of all tags:</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <source>Also delete .torrent files whose addition was cancelled</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <source>Also when addition is cancelled</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <source>Use another path for incomplete torrents:</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
         <source>Confirm removal of tracker from all torrents:</source>
-        <translation type="unfinished" />
+        <translation>Подтверждать удаление трекера из всех торрентов:</translation>
     </message>
     <message>
         <source>Any of the above</source>
-        <translation type="unfinished" />
+        <translation>Любое из вышеуказанных</translation>
     </message>
     <message>
-        <source>Blacklist filtered file names from being downloaded from torrent(s).
-Files matching any of the filters in this list will have their priority automatically set to &amp;quot;Do not download&amp;quot;.
-
-Use newlines to separate multiple entries. Can use wildcards as outlined below.
-*: matches zero or more of any characters.
-?: matches any single character.
-[...]: sets of characters can be represented in square brackets.
-
-Examples
-*.exe: filter '.exe' file extension.
-readme.txt: filter exact file name.
-?.txt: filter 'a.txt', 'b.txt' but not 'aa.txt'.
-readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</source>
-        <translation type="unfinished" />
+        <source>All the above</source>
+        <translation>Все из вышеуказанных</translation>
+    </message>
+    <message>
+        <source>Also when addition is cancelled</source>
+        <translation>Удалять торрент-файл при отмене добавления</translation>
+    </message>
+    <message>
+        <source>Also delete .torrent files whose addition was cancelled</source>
+        <translation>Удалять торрент-файл, добавление которого было отменено</translation>
+    </message>
+    <message>
+        <source>Use another path for incomplete torrents:</source>
+        <translation>Отдельный путь для неполных торрентов:</translation>
+    </message>
+    <message>
+        <source>Confirm removal of all tags:</source>
+        <translation>Подтверждать удаление всех меток:</translation>
+    </message>
+    <message>
+        <source>Attempted to send test email.\nCheck your inbox to confirm success.\nCheck the Execution Log for errors.</source>
+        <translation>Попытка отправить электронное письмо.\nПроверьте свой почтовый ящик для подтверждения успешности.\nПроверьте журнал работы на наличие ошибок.</translation>
     </message>
 </context>
 <context>
@@ -3861,7 +3837,7 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>Remove all tags from selected torrents?</source>
-        <translation type="unfinished" />
+        <translation>Удалить все метки для выбранных торрентов?</translation>
     </message>
 </context>
 <context>
@@ -3920,19 +3896,19 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>Mode</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <source>Match any limit</source>
-        <translation type="unfinished" />
+        <translation>Режим</translation>
     </message>
     <message>
         <source>Default (Match any limit)</source>
-        <translation type="unfinished" />
+        <translation>Стандартный (соответствовать любому ограничению)</translation>
     </message>
     <message>
         <source>Match all the limits</source>
-        <translation type="unfinished" />
+        <translation>Соответствовать всем ограничениям</translation>
+    </message>
+    <message>
+        <source>Match any limit</source>
+        <translation>Соответствовать любому ограничению</translation>
     </message>
 </context>
 <context>
@@ -4030,10 +4006,6 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     <message>
         <source>%1y %2d</source>
         <translation>%1 г %2 д</translation>
-    </message>
-    <message>
-        <source>%1s</source>
-        <translation type="unfinished" />
     </message>
 </context>
 <context>
@@ -4247,7 +4219,7 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>Url</source>
-        <translation type="vanished">Адрес</translation>
+        <translation>Адрес</translation>
     </message>
     <message>
         <source>Enabled</source>
@@ -4264,10 +4236,6 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     <message>
         <source>No</source>
         <translation>Нет</translation>
-    </message>
-    <message>
-        <source>URL</source>
-        <translation type="unfinished" />
     </message>
 </context>
 <context>
@@ -4402,10 +4370,6 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
         <translation>Перевод</translation>
     </message>
     <message>
-        <source>qBittorrent was built with the following libraries:</source>
-        <translation>Эта сборка qBittorrent использует следующие библиотеки:</translation>
-    </message>
-    <message>
         <source>Nationality:</source>
         <translation>Страна:</translation>
     </message>
@@ -4432,6 +4396,10 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     <message>
         <source>qBittorrent icon</source>
         <translation>Значок qBittorrent</translation>
+    </message>
+    <message>
+        <source>qBittorrent is using the following libraries:</source>
+        <translation>qBittorrent использует следующие библиотеки:</translation>
     </message>
 </context>
 <context>
@@ -4675,15 +4643,15 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>Add %1 torrents</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <source>Open separate download windows</source>
-        <translation type="unfinished" />
+        <translation>Добавить торренты: %1</translation>
     </message>
     <message>
         <source>Open shared download window</source>
-        <translation type="unfinished" />
+        <translation>Открывать общее окно загрузки</translation>
+    </message>
+    <message>
+        <source>Open separate download windows</source>
+        <translation>Открывать отдельные окна загрузки</translation>
     </message>
 </context>
 <context>

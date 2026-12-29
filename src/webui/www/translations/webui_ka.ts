@@ -796,7 +796,7 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>Log</source>
-        <translation type="unfinished" />
+        <translation>ჟურნალი</translation>
     </message>
     <message>
         <source>[D: %1, U: %2]</source>
@@ -972,10 +972,6 @@ The piece hash will be checked when it is requested for the first time by a peer
     <message>
         <source>Update my dynamic domain name</source>
         <translation>ჩემი დინამიკური დომეინის სახელის განახლება</translation>
-    </message>
-    <message>
-        <source>Keep incomplete torrents in:</source>
-        <translation type="vanished">არასრული ტორენტების შენახვა მისამართით:</translation>
     </message>
     <message>
         <source>Pre-allocate disk space for all files</source>
@@ -1745,7 +1741,7 @@ The piece hash will be checked when it is requested for the first time by a peer
     </message>
     <message>
         <source>ms</source>
-        <translation type="unfinished" />
+        <translation>მწმ</translation>
     </message>
     <message>
         <source>Excluded file names</source>
@@ -2476,30 +2472,6 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <source>Attempted to send test email.\nCheck your inbox to confirm success.\nCheck the Execution Log for errors.</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <source>All the above</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <source>Confirm removal of all tags:</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <source>Also delete .torrent files whose addition was cancelled</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <source>Also when addition is cancelled</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <source>Use another path for incomplete torrents:</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
         <source>Confirm removal of tracker from all torrents:</source>
         <translation type="unfinished" />
     </message>
@@ -2508,19 +2480,27 @@ Use ';' to split multiple entries. Can use wildcard '*'.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <source>Blacklist filtered file names from being downloaded from torrent(s).
-Files matching any of the filters in this list will have their priority automatically set to &amp;quot;Do not download&amp;quot;.
-
-Use newlines to separate multiple entries. Can use wildcards as outlined below.
-*: matches zero or more of any characters.
-?: matches any single character.
-[...]: sets of characters can be represented in square brackets.
-
-Examples
-*.exe: filter '.exe' file extension.
-readme.txt: filter exact file name.
-?.txt: filter 'a.txt', 'b.txt' but not 'aa.txt'.
-readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</source>
+        <source>All the above</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <source>Also when addition is cancelled</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <source>Also delete .torrent files whose addition was cancelled</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <source>Use another path for incomplete torrents:</source>
+        <translation>სხვა ბილიკის გამოყენება დაუსრულებელი ტორენტებისთვის:</translation>
+    </message>
+    <message>
+        <source>Confirm removal of all tags:</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <source>Attempted to send test email.\nCheck your inbox to confirm success.\nCheck the Execution Log for errors.</source>
         <translation type="unfinished" />
     </message>
 </context>
@@ -2829,7 +2809,7 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>Filename</source>
-        <translation type="unfinished" />
+        <translation>ფაილის სახელი</translation>
     </message>
     <message>
         <source>Filename + Extension</source>
@@ -2853,11 +2833,11 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>Replace</source>
-        <translation type="unfinished" />
+        <translation>ჩანაცვლება</translation>
     </message>
     <message>
         <source>Extension</source>
-        <translation type="unfinished" />
+        <translation>გაფართოება</translation>
     </message>
     <message>
         <source>Replace All</source>
@@ -3852,7 +3832,7 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>Remove all tags from selected torrents?</source>
-        <translation type="unfinished" />
+        <translation>ყველა ტეგის წაშლა ამორჩეული ტორენტებიდან?</translation>
     </message>
 </context>
 <context>
@@ -3875,7 +3855,7 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>ratio</source>
-        <translation type="unfinished" />
+        <translation>ფარდობა</translation>
     </message>
     <message>
         <source>total minutes</source>
@@ -3914,15 +3894,15 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
         <translation type="unfinished" />
     </message>
     <message>
-        <source>Match any limit</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
         <source>Default (Match any limit)</source>
         <translation type="unfinished" />
     </message>
     <message>
         <source>Match all the limits</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <source>Match any limit</source>
         <translation type="unfinished" />
     </message>
 </context>
@@ -4020,10 +4000,6 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>%1y %2d</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <source>%1s</source>
         <translation type="unfinished" />
     </message>
 </context>
@@ -4129,7 +4105,7 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>showing</source>
-        <translation type="unfinished" />
+        <translation>ნაჩვენებია</translation>
     </message>
     <message>
         <source>Click the "Search plugins..." button at the bottom right of the window to install some.</source>
@@ -4238,7 +4214,7 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>Url</source>
-        <translation type="vanished">Url</translation>
+        <translation>Url</translation>
     </message>
     <message>
         <source>Enabled</source>
@@ -4255,10 +4231,6 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     <message>
         <source>No</source>
         <translation>არა</translation>
-    </message>
-    <message>
-        <source>URL</source>
-        <translation type="unfinished" />
     </message>
 </context>
 <context>
@@ -4393,10 +4365,6 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
         <translation>მთარგმნელები</translation>
     </message>
     <message>
-        <source>qBittorrent was built with the following libraries:</source>
-        <translation>qBittorrent აგებულია ამ ბიბლიოთეკებით:</translation>
-    </message>
-    <message>
         <source>Nationality:</source>
         <translation>ეროვნება:</translation>
     </message>
@@ -4422,6 +4390,10 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>qBittorrent icon</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <source>qBittorrent is using the following libraries:</source>
         <translation type="unfinished" />
     </message>
 </context>
@@ -4669,11 +4641,11 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
         <translation type="unfinished" />
     </message>
     <message>
-        <source>Open separate download windows</source>
+        <source>Open shared download window</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <source>Open shared download window</source>
+        <source>Open separate download windows</source>
         <translation type="unfinished" />
     </message>
 </context>
@@ -5015,7 +4987,7 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     </message>
     <message>
         <source>Blocked</source>
-        <translation type="unfinished" />
+        <translation>დაბლოკილია</translation>
     </message>
     <message>
         <source>Unknown</source>
@@ -5027,7 +4999,7 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     </message>
     <message>
         <source>showing</source>
-        <translation type="unfinished" />
+        <translation>ნაჩვენებია</translation>
     </message>
     <message>
         <source>Copy</source>
@@ -5039,7 +5011,7 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     </message>
     <message>
         <source>ID</source>
-        <translation type="unfinished" />
+        <translation>ID</translation>
     </message>
     <message>
         <source>Log Type</source>
@@ -5079,7 +5051,7 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     </message>
     <message>
         <source>Timestamp</source>
-        <translation type="unfinished" />
+        <translation>დროის შტამპი</translation>
     </message>
     <message>
         <source>Clear All</source>
@@ -5095,11 +5067,11 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     </message>
     <message>
         <source>Reason</source>
-        <translation type="unfinished" />
+        <translation>მიზეზი</translation>
     </message>
     <message>
         <source>item</source>
-        <translation type="unfinished" />
+        <translation>ელემენტი</translation>
     </message>
     <message>
         <source>IP</source>
@@ -5107,7 +5079,7 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     </message>
     <message>
         <source>Banned</source>
-        <translation type="unfinished" />
+        <translation>დაბანილია</translation>
     </message>
     <message>
         <source>Normal Messages</source>
@@ -5115,7 +5087,7 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     </message>
     <message>
         <source>Critical</source>
-        <translation type="unfinished" />
+        <translation>კრიტიკული</translation>
     </message>
     <message>
         <source>Critical Messages</source>
@@ -5127,7 +5099,7 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     </message>
     <message>
         <source>items</source>
-        <translation type="unfinished" />
+        <translation>ელემენტები</translation>
     </message>
     <message>
         <source>Results</source>
@@ -5135,7 +5107,7 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
     </message>
     <message>
         <source>Info</source>
-        <translation type="unfinished" />
+        <translation>ინფორმაცია</translation>
     </message>
     <message>
         <source>Choose a log level...</source>

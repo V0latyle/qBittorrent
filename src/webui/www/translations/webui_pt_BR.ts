@@ -975,10 +975,6 @@ O hash da parte será verificado quando for solicitado pela primeira vez por um 
         <translation>Atualizar meu nome de domínio dinâmico</translation>
     </message>
     <message>
-        <source>Keep incomplete torrents in:</source>
-        <translation type="vanished">Manter torrents incompletos em:</translation>
-    </message>
-    <message>
         <source>Pre-allocate disk space for all files</source>
         <translation>Pré-alocar espaço em disco pra todos os arquivos</translation>
     </message>
@@ -2373,10 +2369,6 @@ Use ';' pra dividir múltiplas entradas. Pode usar o wildcard '*'.</translation>
         <translation>Permitir múltiplas conexões do mesmo Peer ID:</translation>
     </message>
     <message>
-        <source>Attempted to send test email.&lt;br&gt;Check your inbox to confirm success.&lt;br&gt;Check the Execution Log for errors.</source>
-        <translation type="vanished">Tentativa de enviar e-mail de teste.&lt;br&gt;Verifique sua caixa de entrada para confirmar o recebimento.&lt;br&gt;Verifique se há erros no registro de execução.</translation>
-    </message>
-    <message>
         <source>Sessions count limit:</source>
         <translation>Limite de contagem de sessões:</translation>
     </message>
@@ -2485,52 +2477,36 @@ Use ';' pra dividir múltiplas entradas. Pode usar o wildcard '*'.</translation>
         <translation>a@x.com;b@y.com,c@z.com - envie dois e-mails: o primeiro para apenas a@x.com, o segundo para b@y.com e c@z.com</translation>
     </message>
     <message>
-        <source>Attempted to send test email.\nCheck your inbox to confirm success.\nCheck the Execution Log for errors.</source>
+        <source>Confirm removal of tracker from all torrents:</source>
         <translation type="unfinished" />
     </message>
     <message>
+        <source>Any of the above</source>
+        <translation>Qualquer um dos acima</translation>
+    </message>
+    <message>
         <source>All the above</source>
-        <translation type="unfinished" />
+        <translation>Todos os acima</translation>
+    </message>
+    <message>
+        <source>Also when addition is cancelled</source>
+        <translation>Também quando a adição for cancelada</translation>
+    </message>
+    <message>
+        <source>Also delete .torrent files whose addition was cancelled</source>
+        <translation>Também apagar arquivos .torrent cuja adição foi cancelada</translation>
+    </message>
+    <message>
+        <source>Use another path for incomplete torrents:</source>
+        <translation>Usar outro caminho pros torrents incompletos:</translation>
     </message>
     <message>
         <source>Confirm removal of all tags:</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <source>Also delete .torrent files whose addition was cancelled</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <source>Also when addition is cancelled</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <source>Use another path for incomplete torrents:</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <source>Confirm removal of tracker from all torrents:</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <source>Any of the above</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <source>Blacklist filtered file names from being downloaded from torrent(s).
-Files matching any of the filters in this list will have their priority automatically set to &amp;quot;Do not download&amp;quot;.
-
-Use newlines to separate multiple entries. Can use wildcards as outlined below.
-*: matches zero or more of any characters.
-?: matches any single character.
-[...]: sets of characters can be represented in square brackets.
-
-Examples
-*.exe: filter '.exe' file extension.
-readme.txt: filter exact file name.
-?.txt: filter 'a.txt', 'b.txt' but not 'aa.txt'.
-readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</source>
-        <translation type="unfinished" />
+        <source>Attempted to send test email.\nCheck your inbox to confirm success.\nCheck the Execution Log for errors.</source>
+        <translation>Tentativa de enviar e-mail de teste.\nVerifique sua caixa de entrada para confirmar o recebimento.\nVerifique se há erros no registro de execução.</translation>
     </message>
 </context>
 <context>
@@ -3861,7 +3837,7 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>Remove all tags from selected torrents?</source>
-        <translation type="unfinished" />
+        <translation>Remover todas as etiquetas dos torrents selecionados?</translation>
     </message>
 </context>
 <context>
@@ -3923,16 +3899,16 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
         <translation type="unfinished" />
     </message>
     <message>
-        <source>Match any limit</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
         <source>Default (Match any limit)</source>
         <translation type="unfinished" />
     </message>
     <message>
         <source>Match all the limits</source>
-        <translation type="unfinished" />
+        <translation>Corresponder todos os limites</translation>
+    </message>
+    <message>
+        <source>Match any limit</source>
+        <translation>Corresponder qualquer limite</translation>
     </message>
 </context>
 <context>
@@ -4030,10 +4006,6 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     <message>
         <source>%1y %2d</source>
         <translation>%1a %2d</translation>
-    </message>
-    <message>
-        <source>%1s</source>
-        <translation type="unfinished" />
     </message>
 </context>
 <context>
@@ -4247,7 +4219,7 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>Url</source>
-        <translation type="vanished">Url</translation>
+        <translation>Url</translation>
     </message>
     <message>
         <source>Enabled</source>
@@ -4264,10 +4236,6 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     <message>
         <source>No</source>
         <translation>Não</translation>
-    </message>
-    <message>
-        <source>URL</source>
-        <translation type="unfinished" />
     </message>
 </context>
 <context>
@@ -4402,10 +4370,6 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
         <translation>Tradutores</translation>
     </message>
     <message>
-        <source>qBittorrent was built with the following libraries:</source>
-        <translation>O qBittorrent foi construído com as seguintes bibliotecas:</translation>
-    </message>
-    <message>
         <source>Nationality:</source>
         <translation>Nacionalidade:</translation>
     </message>
@@ -4432,6 +4396,10 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     <message>
         <source>qBittorrent icon</source>
         <translation>Ícone do qBittorrent</translation>
+    </message>
+    <message>
+        <source>qBittorrent is using the following libraries:</source>
+        <translation type="unfinished" />
     </message>
 </context>
 <context>
@@ -4675,15 +4643,15 @@ readme[0-9].txt: filter 'readme1.txt', 'readme2.txt' but not 'readme10.txt'.</so
     </message>
     <message>
         <source>Add %1 torrents</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <source>Open separate download windows</source>
-        <translation type="unfinished" />
+        <translation>Adicionar %1 torrents</translation>
     </message>
     <message>
         <source>Open shared download window</source>
-        <translation type="unfinished" />
+        <translation>Abrir janela de download compartilhado</translation>
+    </message>
+    <message>
+        <source>Open separate download windows</source>
+        <translation>Abrir janelas de download separadas</translation>
     </message>
 </context>
 <context>
