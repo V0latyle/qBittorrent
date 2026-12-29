@@ -953,13 +953,10 @@ QString TorrentImpl::category() const
 
 bool TorrentImpl::belongsToCategory(const QString &category) const
 {
-    if (m_category.isEmpty())
-        return category.isEmpty();
+    if (const qsizetype testLength = category.size(); testLength < m_category.size())
+        return (m_category.at(testLength) == u'/') && m_category.startsWith(category);
 
-    if (m_category == category)
-        return true;
-
-    return m_category.startsWith(category + u'/');
+    return (m_category == category);
 }
 
 TagSet TorrentImpl::tags() const
@@ -1765,7 +1762,12 @@ void TorrentImpl::forceRecheck()
     if (!hasMetadata())
         return;
 
+    const lt::queue_position_t queuePos = m_nativeHandle.queue_position();
+
     m_nativeHandle.force_recheck();
+
+    if (queuePos >= lt::queue_position_t(0))
+        m_nativeHandle.queue_position_set(queuePos);
 
     // We have to force update the cached state, otherwise someone will be able to get
     // an incorrect one during the interval until the cached state is updated in a regular way.

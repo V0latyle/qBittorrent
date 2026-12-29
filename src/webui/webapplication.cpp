@@ -372,13 +372,9 @@ void WebApplication::processAPIRequest(const QString &endpoint, const Http::Head
         params = m_request.posts;
     }
 
-    DataMap data;
-    for (const Http::UploadedFile &torrent : request().files)
-        data[torrent.filename] = torrent.data;
-
     try
     {
-        const APIResult apiResult = controller->run(action, params, data);
+        const APIResult apiResult = controller->run(action, params, request().files);
         if (std::holds_alternative<StreamFileAPIResult>(apiResult))
         {
             const auto result = std::get<StreamFileAPIResult>(apiResult);
@@ -688,7 +684,8 @@ void WebApplication::processRequest(const Http::Request &request, const Http::En
 
     const QString authHeader = m_request.headers.value(Http::HEADER_AUTHORIZATION);
     const auto [authScheme, authData] = parseAuthorizationHeader(authHeader);
-    const bool isUsingApiKey = (authScheme.compare(BEARER_AUTH, Qt::CaseInsensitive) == 0);
+    const QString apiKeyHeader = m_request.headers.value(Http::HEADER_X_API_KEY);
+    const bool isUsingApiKey = !apiKeyHeader.isEmpty() || (authScheme.compare(BEARER_AUTH, Qt::CaseInsensitive) == 0);
 
     Http::HeaderMap commonHeaders = m_prebuiltHeaders;
 
@@ -709,7 +706,7 @@ void WebApplication::processRequest(const Http::Request &request, const Http::En
 
         if (isUsingApiKey)
         {
-            apiKeySessionInitialize(authData);
+            apiKeySessionInitialize(!apiKeyHeader.isEmpty() ? apiKeyHeader : authData);
         }
         else
         {
