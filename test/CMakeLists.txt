@@ -16,6 +16,7 @@ set(testFiles
     testhttprequestparser.cpp
     testorderedset.cpp
     testpath.cpp
+    testsharelimits.cpp
     testutilsbytearray.cpp
     testutilscompare.cpp
     testutilsdatetime.cpp

@@ -1415,6 +1415,9 @@ qlonglong TorrentImpl::eta() const
         const qint64 ZERO_ETA = 0;
 
         const ShareLimits shareLimits = effectiveShareLimits();
+        const int knownSeedsCount = std::max(totalSeedsCount(), seedsCount());
+        const bool minSeedsReached = (shareLimits.minSeeds < 0) || (shareLimits.minSeeds == 0)
+            || (knownSeedsCount >= shareLimits.minSeeds);
         QList<qint64> etaList;
 
         if (shareLimits.mode == ShareLimitsMode::Layered)
@@ -1459,6 +1462,9 @@ qlonglong TorrentImpl::eta() const
             }
 
             // Phase 2: Primary stage met, return remaining inactive seeding time countdown
+            if (!minSeedsReached)
+                return MAX_ETA;
+
             if (shareLimits.inactiveSeedingTimeLimit >= 0)
             {
                 return std::max(
@@ -1499,6 +1505,14 @@ qlonglong TorrentImpl::eta() const
             const qint64 inactiveSeedingTimeEta = std::max(
                     ((shareLimits.inactiveSeedingTimeLimit * 60) - timeSinceActivity()), ZERO_ETA);
             etaList.append(inactiveSeedingTimeEta);
+        }
+
+        if (shareLimits.minSeeds >= 0)
+        {
+            if (minSeedsReached)
+                etaList.append(ZERO_ETA);
+            else if (shareLimits.mode != ShareLimitsMode::MatchAny)
+                etaList.append(MAX_ETA);
         }
 
         if (etaList.isEmpty())

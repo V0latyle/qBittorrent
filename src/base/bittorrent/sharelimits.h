@@ -88,4 +88,40 @@ namespace BitTorrent
 
         friend bool operator==(const ShareLimits &lhs, const ShareLimits &rhs) = default;
     };
+
+    inline bool isShareLimitReached(const ShareLimits &shareLimits, const qreal ratio
+            , const qint64 seedingTimeInMinutes, const qint64 inactiveSeedingTimeInMinutes, const int seedsCount)
+    {
+        const bool hasRatioLimit = (shareLimits.ratioLimit >= 0);
+        const bool hasSeedingTimeLimit = (shareLimits.seedingTimeLimit >= 0);
+        const bool hasInactiveSeedingTimeLimit = (shareLimits.inactiveSeedingTimeLimit >= 0);
+        const bool hasMinSeedsLimit = (shareLimits.minSeeds >= 0);
+
+        const bool ratioReached = hasRatioLimit && (ratio >= shareLimits.ratioLimit);
+        const bool seedingTimeReached = hasSeedingTimeLimit && (seedingTimeInMinutes >= shareLimits.seedingTimeLimit);
+        const bool inactiveSeedingTimeReached = hasInactiveSeedingTimeLimit
+            && (inactiveSeedingTimeInMinutes >= shareLimits.inactiveSeedingTimeLimit);
+        const bool minSeedsReached = hasMinSeedsLimit
+            && ((shareLimits.minSeeds == 0) || (seedsCount >= shareLimits.minSeeds));
+
+        switch (shareLimits.mode)
+        {
+        case ShareLimitsMode::MatchAny:
+            return ratioReached || seedingTimeReached || inactiveSeedingTimeReached || minSeedsReached;
+        case ShareLimitsMode::Layered:
+            return (hasRatioLimit || hasSeedingTimeLimit)
+                && (ratioReached || seedingTimeReached)
+                && inactiveSeedingTimeReached
+                && (!hasMinSeedsLimit || minSeedsReached);
+        case ShareLimitsMode::MatchAll:
+        case ShareLimitsMode::Default:
+            return (hasRatioLimit || hasSeedingTimeLimit || hasInactiveSeedingTimeLimit || hasMinSeedsLimit)
+                && (!hasRatioLimit || ratioReached)
+                && (!hasSeedingTimeLimit || seedingTimeReached)
+                && (!hasInactiveSeedingTimeLimit || inactiveSeedingTimeReached)
+                && (!hasMinSeedsLimit || minSeedsReached);
+        }
+
+        return false;
+    }
 }
